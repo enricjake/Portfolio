@@ -78,7 +78,7 @@ featured: false,
     technologies: ["HTML5 Canvas", "JavaScript", "CSS"],
     category: "web",
     featured: false,
-    img: "https://enricjake.github.io/Neon-Dasher/screenshot.png"
+    img: "assets/neon-dasher.png"
   }
 ];
 
@@ -282,9 +282,68 @@ function hideModal() {
 elements.thankYouModal?.classList.remove("active");
 }
 
-function setupAnimations() {
-  const visibleSet = new Set();
+function getPreviousSectionId(currentId) {
+  const order = ["about", "work", "contact"];
+  const idx = order.indexOf(currentId);
+  if (idx <= 0) return null;
+  const prev = order[idx - 1];
+  return prev;
+}
 
+function isPreviousOut(currentId) {
+  const prevId = getPreviousSectionId(currentId);
+  if (!prevId) return true;
+  const prevEl = document.getElementById(prevId);
+  if (!prevEl) return true;
+  // Consider the previous section cleared once it has been faded out or its
+  // bottom edge has scrolled up past the top quarter of the viewport. Using
+  // geometry (instead of its .visible class) avoids a deadlock where the
+  // previous section stays visible and permanently blocks the next one.
+  const rect = prevEl.getBoundingClientRect();
+  return prevEl.classList.contains("fade-out") || rect.bottom <= window.innerHeight * 0.25;
+}
+
+const visibleSet = new Set();
+
+// Continuous sequential reveal check (handles when previous scrolls out
+// while current is already in view — IntersectionObserver won't refire)
+function refreshSequentialVisibility() {
+  const order = ["about", "work", "contact"];
+  order.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prevHidden = isPreviousOut(id);
+    const rect = el.getBoundingClientRect();
+    const inViewport = rect.top < window.innerHeight + 100 && rect.bottom > -200;
+    if (!prevHidden) {
+      if (visibleSet.has(el)) {
+        visibleSet.delete(el);
+        el.classList.remove("visible");
+        el.classList.add("fade-out");
+      }
+      if (id === "work") {
+        el.querySelectorAll(".project-card").forEach(card => {
+          card.classList.remove("revealed");
+          card.style.transitionDelay = "0s";
+        });
+      }
+    } else {
+      if (inViewport && !visibleSet.has(el)) {
+        visibleSet.add(el);
+        el.classList.add("visible");
+        el.classList.remove("fade-out");
+        if (id === "work") {
+          el.querySelectorAll(".project-card").forEach((card, i) => {
+            card.style.transitionDelay = `${i * 0.08}s`;
+            card.classList.add("revealed");
+          });
+        }
+      }
+    }
+  });
+}
+
+function setupAnimations() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const el = entry.target;
@@ -294,6 +353,14 @@ function setupAnimations() {
       if (isNowVisible === wasVisible) return;
 
       if (isNowVisible) {
+        // Sequential reveal: only reveal if previous section is out of view
+        const prevHidden = isPreviousOut(el.id);
+        if (!prevHidden) {
+          visibleSet.delete(el);
+          el.classList.remove("visible");
+          el.classList.add("fade-out");
+          return;
+        }
         visibleSet.add(el);
         el.classList.add("visible");
         el.classList.remove("fade-out");
@@ -315,27 +382,50 @@ function setupAnimations() {
             card.style.transitionDelay = "0s";
           });
         }
+        refreshSequentialVisibility();
       }
     });
   }, { threshold: 0.05, rootMargin: "-40px 0px" });
 
-  elements.sections.forEach(s => observer.observe(s));
+  // Main observer for most sections
+  elements.sections.forEach(s => {
+    if (s.id === "contact") return; // contact handled separately
+    observer.observe(s);
+  });
+
+  // Contact section: only reveals after work scrolls out of view
+  const contactObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const el = entry.target;
+      const wasVisible = visibleSet.has(el);
+      const isNowVisible = entry.isIntersecting;
+      if (isNowVisible === wasVisible) return;
+      if (isNowVisible) {
+        const prevHidden = isPreviousOut(el.id);
+        if (!prevHidden) {
+          visibleSet.delete(el);
+          el.classList.remove("visible");
+          el.classList.add("fade-out");
+          return;
+        }
+        visibleSet.add(el);
+        el.classList.add("visible");
+        el.classList.remove("fade-out");
+      } else {
+        visibleSet.delete(el);
+        el.classList.remove("visible");
+        el.classList.add("fade-out");
+      }
+    });
+  }, { threshold: 0.45, rootMargin: "-80px 0px" });
+
+  const contactEl = document.getElementById("contact");
+  if (contactEl) contactObserver.observe(contactEl);
   elements.footer && observer.observe(elements.footer);
   elements.social && observer.observe(elements.social);
 
   requestAnimationFrame(() => {
-    elements.sections.forEach(s => {
-      const rect = s.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 80) {
-        s.classList.add("visible");
-        if (s.id === "work") {
-          s.querySelectorAll(".project-card").forEach((card, i) => {
-            card.style.transitionDelay = `${i * 0.08}s`;
-            card.classList.add("revealed");
-          });
-        }
-      }
-    });
+    refreshSequentialVisibility();
     if (elements.footer) {
       const rect = elements.footer.getBoundingClientRect();
       if (rect.top < window.innerHeight - 80) elements.footer.classList.add("visible");
@@ -376,7 +466,7 @@ document.addEventListener("keydown", e => e.key === "Escape" && hideModal());
   window.addEventListener("scroll", () => {
     if (!scrollTicking) {
       scrollTicking = true;
-      requestAnimationFrame(() => { handleScroll(); scrollTicking = false; });
+      requestAnimationFrame(() => { handleScroll(); refreshSequentialVisibility(); scrollTicking = false; });
     }
   });
 elements.backTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
