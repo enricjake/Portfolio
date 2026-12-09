@@ -10,7 +10,7 @@ const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
 const projects = [
 {
 title: "WinSet – Windows Toolkit",
-description: "One-click Windows tuning presets for gamers & devs.",
+description: "Windows tuning toolkit for gamers & devs — one-click configuration presets built around registry changes and admin-rights boundaries. The project closest to endpoint administration work.",
 link: "https://github.com/enricjake/WinSet",
 technologies: ["Python", "Tkinter", "pywin32"],
 category: "desktop",
@@ -146,6 +146,7 @@ function renderProjects() {
 }
 
 function setupCardTilt(card) {
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 let ticking = false;
 let lastX = 0;
 let lastY = 0;
@@ -177,6 +178,8 @@ card.style.transform = "";
 }
 
 function scrollToSection(e) {
+const href = this.getAttribute("href");
+if (!href || !href.startsWith("#")) return; // never intercept downloads/external links
 e.preventDefault();
 const target = document.querySelector(this.getAttribute("href"));
 target?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -282,159 +285,26 @@ function hideModal() {
 elements.thankYouModal?.classList.remove("active");
 }
 
-function getPreviousSectionId(currentId) {
-  const order = ["about", "work", "contact"];
-  const idx = order.indexOf(currentId);
-  if (idx <= 0) return null;
-  const prev = order[idx - 1];
-  return prev;
-}
-
-function isPreviousOut(currentId) {
-  const prevId = getPreviousSectionId(currentId);
-  if (!prevId) return true;
-  const prevEl = document.getElementById(prevId);
-  if (!prevEl) return true;
-  // Consider the previous section cleared once it has been faded out or its
-  // bottom edge has scrolled up past the top quarter of the viewport. Using
-  // geometry (instead of its .visible class) avoids a deadlock where the
-  // previous section stays visible and permanently blocks the next one.
-  const rect = prevEl.getBoundingClientRect();
-  return prevEl.classList.contains("fade-out") || rect.bottom <= window.innerHeight * 0.25;
-}
-
-const visibleSet = new Set();
-
-// Continuous sequential reveal check (handles when previous scrolls out
-// while current is already in view — IntersectionObserver won't refire)
-function refreshSequentialVisibility() {
-  const order = ["about", "work", "contact"];
-  order.forEach((id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const prevHidden = isPreviousOut(id);
-    const rect = el.getBoundingClientRect();
-    const inViewport = rect.top < window.innerHeight + 100 && rect.bottom > -200;
-    if (!prevHidden) {
-      if (visibleSet.has(el)) {
-        visibleSet.delete(el);
-        el.classList.remove("visible");
-        el.classList.add("fade-out");
-      }
-      if (id === "work") {
-        el.querySelectorAll(".project-card").forEach(card => {
-          card.classList.remove("revealed");
-          card.style.transitionDelay = "0s";
-        });
-      }
-    } else {
-      if (inViewport && !visibleSet.has(el)) {
-        visibleSet.add(el);
-        el.classList.add("visible");
-        el.classList.remove("fade-out");
-        if (id === "work") {
-          el.querySelectorAll(".project-card").forEach((card, i) => {
-            card.style.transitionDelay = `${i * 0.08}s`;
-            card.classList.add("revealed");
-          });
-        }
-      }
-    }
-  });
-}
-
 function setupAnimations() {
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
       const el = entry.target;
-      const wasVisible = visibleSet.has(el);
-      const isNowVisible = entry.isIntersecting;
-
-      if (isNowVisible === wasVisible) return;
-
-      if (isNowVisible) {
-        // Sequential reveal: only reveal if previous section is out of view
-        const prevHidden = isPreviousOut(el.id);
-        if (!prevHidden) {
-          visibleSet.delete(el);
-          el.classList.remove("visible");
-          el.classList.add("fade-out");
-          return;
-        }
-        visibleSet.add(el);
-        el.classList.add("visible");
-        el.classList.remove("fade-out");
-
-        if (el.id === "work") {
-          el.querySelectorAll(".project-card").forEach((card, i) => {
-            card.style.transitionDelay = `${i * 0.08}s`;
-            card.classList.add("revealed");
-          });
-        }
-      } else {
-        visibleSet.delete(el);
-        el.classList.remove("visible");
-        el.classList.add("fade-out");
-
-        if (el.id === "work") {
-          el.querySelectorAll(".project-card").forEach(card => {
-            card.classList.remove("revealed");
-            card.style.transitionDelay = "0s";
-          });
-        }
-        refreshSequentialVisibility();
+      el.classList.add("visible");
+      el.classList.remove("fade-out");
+      if (el.id === "work") {
+        el.querySelectorAll(".project-card").forEach((card, i) => {
+          card.style.transitionDelay = `${i * 0.08}s`;
+          card.classList.add("revealed");
+        });
       }
+      observer.unobserve(el);
     });
-  }, { threshold: 0.05, rootMargin: "-40px 0px" });
+  }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
 
-  // Main observer for most sections
-  elements.sections.forEach(s => {
-    if (s.id === "contact") return; // contact handled separately
-    observer.observe(s);
-  });
-
-  // Contact section: only reveals after work scrolls out of view
-  const contactObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const el = entry.target;
-      const wasVisible = visibleSet.has(el);
-      const isNowVisible = entry.isIntersecting;
-      if (isNowVisible === wasVisible) return;
-      if (isNowVisible) {
-        const prevHidden = isPreviousOut(el.id);
-        if (!prevHidden) {
-          visibleSet.delete(el);
-          el.classList.remove("visible");
-          el.classList.add("fade-out");
-          return;
-        }
-        visibleSet.add(el);
-        el.classList.add("visible");
-        el.classList.remove("fade-out");
-      } else {
-        visibleSet.delete(el);
-        el.classList.remove("visible");
-        el.classList.add("fade-out");
-      }
-    });
-  }, { threshold: 0.45, rootMargin: "-80px 0px" });
-
-  const contactEl = document.getElementById("contact");
-  if (contactEl) contactObserver.observe(contactEl);
-  elements.footer && observer.observe(elements.footer);
-  elements.social && observer.observe(elements.social);
-
-  requestAnimationFrame(() => {
-    refreshSequentialVisibility();
-    if (elements.footer) {
-      const rect = elements.footer.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 80) elements.footer.classList.add("visible");
-    }
-    if (elements.social) {
-      const rect = elements.social.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 80) elements.social.classList.add("visible");
-    }
-  });
+  elements.sections.forEach((s) => observer.observe(s));
+  if (elements.footer) observer.observe(elements.footer);
+  if (elements.social) observer.observe(elements.social);
 }
 
 const debounce = (fn, ms) => {
@@ -442,9 +312,22 @@ let id;
 return (...a) => (clearTimeout(id), id = setTimeout(fn, ms, ...a));
 };
 
+function updateEdmontonTime() {
+const el = document.getElementById("edmontonTime");
+if (!el) return;
+try {
+const now = new Date().toLocaleString("en-CA", { timeZone: "America/Edmonton", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+el.textContent = now + " — Edmonton, AB";
+} catch (err) {
+el.textContent = "Edmonton, AB";
+}
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 document.documentElement.classList.add("js");
 if (elements.year) elements.year.textContent = new Date().getFullYear();
+updateEdmontonTime();
+setInterval(updateEdmontonTime, 60000);
 
 renderProjects();
 setupAnimations();
@@ -466,7 +349,7 @@ document.addEventListener("keydown", e => e.key === "Escape" && hideModal());
   window.addEventListener("scroll", () => {
     if (!scrollTicking) {
       scrollTicking = true;
-      requestAnimationFrame(() => { handleScroll(); refreshSequentialVisibility(); scrollTicking = false; });
+      requestAnimationFrame(() => { handleScroll(); scrollTicking = false; });
     }
   });
 elements.backTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

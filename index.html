@@ -3,77 +3,223 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Enric Esguerra – Full-Stack Developer</title>
-<meta name="description" content="Edmonton-based full-stack developer building playful web & desktop tools."/>
-<meta name="theme-color" content="#0d1210"/>
-<meta property="og:title" content="Enric Esguerra – Full-Stack Developer"/>
-<meta property="og:description" content="Edmonton-based full-stack developer building playful web & desktop tools."/>
+<title>Enric Esguerra – Systems Administrator</title>
+<meta name="description" content="Edmonton-based IT operations and support professional targeting Systems Administrator roles across Alberta & BC. Endpoints, ITAM, ticketing, automation — with homelab Linux/Windows evidence."/>
+<meta name="theme-color" content="#0a111e"/>
+<meta property="og:title" content="Enric Esguerra – Systems Administrator"/>
+<meta property="og:description" content="IT operations and support professional — endpoints, ITAM, ticketing workflows, and automation. Edmonton, AB; open to Alberta & BC, on-site/hybrid/remote."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://enricjake.github.io/Portfolio/assets/portfolio-hero.jpg"/>
-<link rel="canonical" href="https://enricjake.github.io/"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F468;&#x200D;&#x1F4BB;</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Satoshi:wght@500;600;700&display=swap" rel="stylesheet"/>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&display=swap" rel="stylesheet"/>
-<style>@font-face { font-family: 'Manrope'; font-display: swap; } @font-face { font-family: 'Satoshi'; font-display: swap; }</style>
+<link rel="canonical" href="https://enricjake.github.io/Portfolio/"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230a111e'/><text x='50' y='68' font-size='52' font-family='monospace' fill='%23f2b544' text-anchor='middle'>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-<div class="animated-bg"></div>
+<div class="animated-bg" aria-hidden="true"></div>
 
 <header>
 <nav>
-<a href="#home" class="logo">Enric Esguerra</a>
+<a href="#home" class="logo"><span class="logo-prompt" aria-hidden="true">&gt;_</span> enric.esguerra</a>
 <button id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
 <ul id="mainNav">
 <li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#experience">Experience</a></li>
 <li><a href="#work">Projects</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
 </header>
 
+<main>
 <section id="home" class="hero">
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> Edmonton, AB &middot; Open to Alberta &amp; BC — on-site, hybrid, remote</p>
 <h1>
-<span class="hero-accent">Crafting Digital Experiences</span>
-<span class="hero-line">with <span class="accent-serif">Precision</span> &amp; Play.</span>
+<span class="hero-accent">Enric Esguerra</span>
+<span class="hero-line">Systems <span class="accent-serif">Administrator</span></span>
 </h1>
-<p>Full-stack developer based in Edmonton, specializing in high-performance web &amp; desktop tools that bridge the gap between complex logic and intuitive design.</p>
+<p class="hero-lede">IT operations and support professional. I keep endpoints, accounts, and ticketing workflows running — and automate the repeat work — with a homelab-built foundation in Linux and Windows systems.</p>
 <div class="hero-actions">
-<a href="#contact" class="contact-btn">Start a project</a>
-<a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf" class="resume-btn">Download résumé</a>
+<a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf" class="resume-btn">Download r&eacute;sum&eacute;</a>
+<a href="#skills" class="contact-btn">See SysAdmin skills</a>
+</div>
+<div class="hero-stats" aria-label="Career highlights">
+<div><strong>95%</strong><span>CSAT — ecobee, within 6 months</span></div>
+<div><strong>~30</strong><span>devices tracked — ServiceNow ITAM, Stratix</span></div>
+<div><strong>~15%</strong><span>efficiency gain — Vanmok process automation</span></div>
+</div>
+</div>
+<div class="terminal" role="img" aria-label="Terminal-style summary: sysadmin candidate based in Edmonton, focused on endpoints, ITAM, ticketing and automation.">
+<div class="terminal-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="terminal-title">enric@edmonton: ~/career</span></div>
+<div class="terminal-body">
+<p><span class="term-prompt">$</span> whoami</p>
+<p class="term-out">enric — systems administrator (target role)</p>
+<p><span class="term-prompt">$</span> cat focus.txt</p>
+<p class="term-out">endpoints &middot; accounts &middot; ITAM &middot; ticketing<br/>automation &middot; documentation</p>
+<p><span class="term-prompt">$</span> date</p>
+<p class="term-out"><span id="edmontonTime">Edmonton, AB</span></p>
+<p><span class="term-prompt">$</span> <span class="cursor" aria-hidden="true">&#9608;</span></p>
+</div>
+</div>
 </div>
 </section>
 
 <section id="about">
 <div class="about">
 <div class="about-content">
-<h2 class="section-title">About Me</h2>
-<p>Hey, I'm Enric! I'm a full-stack developer from Edmonton who can't stop turning random ideas into code.</p>
-<p>Some days I'm building Windows toolkits to make gaming rigs run smoother, other days I'm recreating classic arcade games in the browser just because. Cat clicker games? Yep, made one of those too.</p>
-<p>I like making things that are actually fun to use — whether that's a desktop app that doesn't suck or a retro game that hits you right in the nostalgia.</p>
-<div class="project-tags">
-<span>JavaScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Electron</span><span>Tailwind</span>
+<h2 class="section-title"><span class="section-prompt" aria-hidden="true">$</span> About</h2>
+<p>I'm Enric Esguerra, an Edmonton-based IT operations and support professional with 15+ years of hands-on computing and troubleshooting experience, and recent paid roles at ecobee, Stratix, and Vanmok.</p>
+<p>At Stratix I tracked IT assets in ServiceNow ITAM and coordinated endpoint and account work. At ecobee I resolved complex technical cases to a 95% CSAT. At Vanmok I automated repeat operational work across Jira, Zapier, and Python/JavaScript tooling — the kind of efficiency work I want to keep doing as a systems administrator.</p>
+<p>Alongside that, I run a documented homelab: Linux server administration (SSH hardening review, systemd/journal troubleshooting, user and permission audits) and a ground-up Windows Server / Active Directory lab. Everything claimed here traces to a role or a lab runbook.</p>
+<div class="project-tags" aria-label="Education and certifications">
+<span>NAIT — Associate Degree, IT Business Analysis (GPA 3.6)</span>
+<span>CompTIA A+</span>
+<span>CCAP Administrative Certificate</span>
 </div>
 </div>
 <div class="about-image">
 <a href="https://linkedin.com/in/enricesguerra" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-<img src="https://avatars.githubusercontent.com/u/43007050?s=400&u=8d001fa6e6e07bb6f833e5d6e527dbce86820a69&v=4" alt="Enric Esguerra"/>
+<img src="https://avatars.githubusercontent.com/u/43007050?s=400&amp;u=8d001fa6e6e07bb6f833e5d6e527dbce86820a69&amp;v=4" alt="Enric Esguerra"/>
 </a>
 </div>
 </div>
 </section>
 
+<section id="skills">
+<h2 class="section-title"><span class="section-prompt" aria-hidden="true">$</span> SysAdmin Skills</h2>
+<p class="section-intro">What I can evidence today. Items marked <span class="badge badge-lab">lab / study</span> are being built hands-on in my homelab — the qualifier stays until a documented runbook supports it.</p>
+<div class="skills-grid">
+
+<article class="skill-card">
+<h3>Identity, Cloud &amp; Collaboration</h3>
+<ul class="chip-list">
+<li>Microsoft 365 <span class="badge">professional</span></li>
+<li>Azure / Azure SQL <span class="badge">professional</span></li>
+<li>AWS (Connect support) <span class="badge">professional</span></li>
+<li>Active Directory <span class="badge badge-lab">lab / study</span></li>
+<li>Entra ID <span class="badge badge-lab">lab / study</span></li>
+<li>Intune <span class="badge badge-lab">lab / study</span></li>
+<li>SharePoint <span class="badge badge-lab">lab / study</span></li>
+<li>Group Policy <span class="badge badge-lab">lab / study</span></li>
+</ul>
+</article>
+
+<article class="skill-card">
+<h3>Systems &amp; Operating Systems</h3>
+<ul class="chip-list">
+<li>Windows endpoints — deployment &amp; configuration <span class="badge">professional</span></li>
+<li>Linux (homelab server) — SSH hardening review, systemd/journal troubleshooting, user/permission audit <span class="badge">homelab</span></li>
+<li>Windows Server <span class="badge badge-lab">lab / study</span></li>
+<li>macOS, Android, iOS</li>
+</ul>
+</article>
+
+<article class="skill-card">
+<h3>Networking</h3>
+<p class="skill-note">Homelab / study troubleshooting:</p>
+<ul class="chip-list">
+<li>LAN / WAN</li><li>VLANs</li><li>TCP/IP</li><li>DNS / DHCP</li><li>VPN</li><li>Firewall basics</li>
+</ul>
+</article>
+
+<article class="skill-card">
+<h3>Automation &amp; Data</h3>
+<ul class="chip-list">
+<li>Python <span class="badge">professional</span></li>
+<li>JavaScript / TypeScript <span class="badge">professional</span></li>
+<li>SQL — SQL Server, Azure SQL, MySQL <span class="badge">professional</span></li>
+<li>Zapier &amp; Monday.com workflow automation <span class="badge">professional</span></li>
+<li>Git / GitHub</li>
+</ul>
+</article>
+
+<article class="skill-card">
+<h3>ITSM &amp; Operations</h3>
+<ul class="chip-list">
+<li>ServiceNow ITAM <span class="badge">professional</span></li>
+<li>Salesforce <span class="badge">professional</span></li>
+<li>Jira / Atlassian, Zendesk, HelpScout <span class="badge">professional</span></li>
+<li>Technical documentation &amp; SOPs <span class="badge">professional</span></li>
+<li>Onboarding &amp; training delivery (Moodle, ServiceNow University) <span class="badge">professional</span></li>
+</ul>
+</article>
+
+<article class="skill-card skill-card-terminal">
+<h3>Homelab Focus</h3>
+<ul class="chip-list">
+<li>Linux Server &mdash; Labs 01&ndash;04 documented</li>
+<li>Windows Server / AD &mdash; ground-up lab track W01&ndash;W10 in progress</li>
+<li>Read-only host fact-check scripts (Linux + Windows)</li>
+<li>AZ-104 (Azure Administrator) free-path study, in progress</li>
+</ul>
+</article>
+
+</div>
+</section>
+
+<section id="experience">
+<h2 class="section-title"><span class="section-prompt" aria-hidden="true">$</span> Experience</h2>
+<ol class="timeline">
+
+<li class="timeline-item">
+<div class="timeline-meta"><span class="timeline-date">11/2025 &ndash; 04/2026</span><span class="timeline-place">Edmonton, AB</span></div>
+<h3>Operations Coordinator — Vanmok Leak Detection Technologies</h3>
+<ul>
+<li>Designed company-wide business process models in Jira, improving cross-team efficiency and manual processing time by approximately 15%.</li>
+<li>Administered HelpScout and Zendesk; built workflow automations across Zapier, Monday.com, and Jira.</li>
+<li>Managed relational database structures and asset-tracking workflows; built internal Python/JavaScript automation tooling; authored company-wide SOPs.</li>
+</ul>
+</li>
+
+<li class="timeline-item">
+<div class="timeline-meta"><span class="timeline-date">01/2025 &ndash; 04/2025</span><span class="timeline-place">Atlanta, GA</span></div>
+<h3>IT Specialist — Stratix Corporation</h3>
+<ul>
+<li>Tracked and maintained IT assets across ~30 devices using ServiceNow ITAM, keeping inventory and status records accurate.</li>
+<li>Handled service requests, endpoint setup, and user account coordination with documented resolutions.</li>
+<li>Authored resolution documentation in ServiceNow and Salesforce; delivered onboarding training via ServiceNow University.</li>
+</ul>
+</li>
+
+<li class="timeline-item">
+<div class="timeline-meta"><span class="timeline-date">06/2023 &ndash; 08/2024</span><span class="timeline-place">Toronto, ON</span></div>
+<h3>Senior Technical Support Specialist — ecobee Inc.</h3>
+<ul>
+<li>Resolved complex technical support cases via AWS Connect, achieving a 95% customer satisfaction (CSAT) score within 6 months.</li>
+<li>Logged and tracked cases in Salesforce CRM under strict data accuracy and confidentiality standards.</li>
+<li>Created Moodle training content and led onboarding sessions to shorten new-hire ramp time.</li>
+</ul>
+</li>
+
+<li class="timeline-item">
+<div class="timeline-meta"><span class="timeline-date">09/2021 &ndash; 12/2021 · 10/2022 &ndash; 06/2023</span><span class="timeline-place">Edmonton, AB</span></div>
+<h3>Lead Product Manager &amp; IT Business Analyst — Give For Good Canada</h3>
+<ul>
+<li>Led coordination and development of a web application on Laravel, JavaScript, and SQL Server / Azure SQL on Azure.</li>
+<li>Managed Git/GitHub branching and release workflows; maintained documentation and backlogs in Notion and Microsoft 365.</li>
+</ul>
+</li>
+
+</ol>
+</section>
+
 <section id="work">
-<h2 class="section-title">Projects</h2>
+<h2 class="section-title"><span class="section-prompt" aria-hidden="true">$</span> Projects</h2>
+<p class="section-intro">Personal builds — the building side of a SysAdmin-with-automation profile. WinSet, first, is the one closest to day-to-day endpoint administration.</p>
 <div id="projectList" class="projects"></div>
 </section>
 
 <section id="contact">
-<h2 class="section-title">Let's Bring Your Idea to Life</h2>
-<p>Available for freelance collaborations and full-time opportunities.</p>
+<h2 class="section-title"><span class="section-prompt" aria-hidden="true">$</span> Contact</h2>
+<p class="contact-lede">Looking for Systems Administrator opportunities in Alberta &amp; BC. The fastest way to reach me is email — or use the form.</p>
 <p><a href="mailto:esguerraenric13@gmail.com">esguerraenric13@gmail.com</a></p>
-<p><a href="https://www.google.com/maps/place/Edmonton,+AB" target="_blank">Edmonton, Canada</a></p>
-<p><a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf">Download my résumé (PDF)</a></p>
+<p><a href="https://www.google.com/maps/place/Edmonton,+AB" target="_blank" rel="noopener noreferrer">Edmonton, Canada</a></p>
+<p><a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf">Download my r&eacute;sum&eacute; (PDF)</a></p>
 
 <form class="contact-form" id="contactForm" action="https://formspree.io/f/xaqpzyql" method="POST">
 <label for="name">Name</label>
@@ -81,10 +227,11 @@
 <label for="email">Email</label>
 <input type="email" id="email" name="email" required placeholder="Email">
 <label for="message">Message</label>
-<textarea id="message" name="message" required placeholder="Tell me about your idea..."></textarea>
+<textarea id="message" name="message" required placeholder="Hi Enric, we're hiring..."></textarea>
 <button type="submit">Send</button>
 </form>
 </section>
+</main>
 
 <footer>
 <div class="social">
@@ -96,17 +243,17 @@
 
 <a href="https://linkedin.com/in/enricesguerra" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667h-3.554v-11.47h3.42v1.583h.05c.47-1.065 1.66-2.225 3.38-2.225 3.627 0 4.275 2.392 4.275 5.535v6.272zm-11.848-9.224h-.045c-1.254 0-2.067-.938-2.067-2.197 0-1.23.832-2.187 2.1-2.187 1.28 0 2.07.957 2.07 2.197 0 1.259-.78 2.197-2.08 2.197zm-2.58 10.773h3.553v-11.47h-3.553v11.47z"/>
+<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667h-3.554v-11.47h3.42v1.583h.05c.47-1.065 1.66-2.225 3.38-2.225 3.627 0 4.275 2.392 4.275 5.535v6.272zm-11.848-9.224h-.045c-1.254 0-2.067-.938-2.067-2.197 0-1.23.832-2.187 2.1-2.187 1.28 0 2.07.957 2.07 2.197 0 1.259-.78 2.197-2.08 2.197zm-2.58 10.773h3.553v-11.47h3.553v11.47z"/>
 </svg>
 </a>
 
 <a href="https://x.com/enricjake" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-<path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+<path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.292-5.515 5.515 0 .437.046.863.128 1.279C4.199 10.021 2.084 6.51 2.084 6.51c-.683 1.204-.364 2.596.364 3.592-.638-.021-1.242-.196-1.767-.488v.049c0 1.819 1.292 3.337 3.006 3.683-.313.085-.645.135-.985.135-.241 0-.476-.023-.704-.069.476 1.489 1.859 2.573 3.498 2.603-1.283 1.006-2.901 1.603-4.638 1.603-.302 0-.6-.017-.894-.053 1.657 1.063 3.626 1.682 5.74 1.682 6.889 0 10.66-5.707 10.66-10.66 0-.163-.004-.326-.012-.487.732-.528 1.367-1.18 1.87-1.921-.673.298-1.396.5-2.143.591.77-.461 1.36-1.193 1.637-2.068-.72.427-1.519.737-2.365.904z"/>
 </svg>
 </a>
 </div>
-<p>&copy; <span id="year"></span> Enric Esguerra</p>
+<p>&copy; <span id="year"></span> Enric Esguerra &middot; Edmonton, AB</p>
 </footer>
 
 <button id="backTop" aria-label="Back to top">&uarr;</button>
@@ -119,8 +266,8 @@
 <polyline points="22 4 12 14.01 9 11.01"></polyline>
 </svg>
 </div>
-<h3>Thank You!</h3>
-<p>Your message has been sent successfully. I'll get back to you within 24 hours.</p>
+<h3>Message sent</h3>
+<p>Thanks for reaching out — your message has been received.</p>
 <button id="closeModal" class="modal-close-btn">Got it!</button>
 </div>
 </div>
