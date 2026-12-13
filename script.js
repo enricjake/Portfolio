@@ -1,6 +1,9 @@
 const MOBILE_BREAKPOINT = 768;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const REVEAL_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
+// CSS scroll-driven crossfade (style.css @supports) handles sections where
+// supported; this JS scrub is the fallback for engines without it.
+const cssScrollDriven = !prefersReducedMotion && typeof CSS !== "undefined" &&
+  typeof CSS.supports === "function" && CSS.supports("animation-timeline: view(block)");
 
 const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">' +
@@ -238,7 +241,7 @@ updateSectionFades();
 // Geometry uses offsetTop/offsetHeight so the applied transform can't
 // feed back into the measurement.
 function updateSectionFades() {
-  if (prefersReducedMotion) return;
+  if (cssScrollDriven) return; // CSS animation-timeline handles it
   const vh = window.innerHeight;
   const scrollY = window.scrollY;
   const sections = [...elements.fadeSections];
@@ -257,7 +260,8 @@ function updateSectionFades() {
     const f = Math.min(enterF, exitF);
     s.style.opacity = (0.05 + 0.95 * f).toFixed(3);
     // Entering sections rise from below; leaving sections drift up and out.
-    const dy = (1 - enterF) * 44 - (1 - exitF) * 44;
+    // Reduced motion: opacity crossfade only, no travel.
+    const dy = prefersReducedMotion ? 0 : (1 - enterF) * 44 - (1 - exitF) * 44;
     s.style.transform = `translateY(${dy.toFixed(1)}px)`;
   });
 }
@@ -331,17 +335,10 @@ function hideModal() {
 elements.thankYouModal?.classList.remove("active");
 }
 
-// Reveal variants: travel + blur-to-sharp on an expo-out curve, played once.
-// Blur is cleared when the WAAPI effect is cancelled on finish so the GPU
-// cost lasts only as long as the motion.
-const REVEAL_VARIANTS = {
-  hero:  { duration: 1150, opacity: [0, 1], transform: ["translateY(48px) scale(0.985)", "translateY(0) scale(1)"], filter: ["blur(12px)", "blur(0px)"] },
-  title: { duration: 850,  opacity: [0, 1], transform: ["translateY(24px)", "translateY(0)"], filter: ["blur(8px)", "blur(0px)"] },
-  rise:  { duration: 950,  opacity: [0, 1], transform: ["translateY(36px)", "translateY(0)"], filter: ["blur(10px)", "blur(0px)"] },
-  card:  { duration: 1050, opacity: [0, 1], transform: ["translateY(44px) scale(0.965)", "translateY(0) scale(1)"], filter: ["blur(8px)", "blur(0px)"] },
-  item:  { duration: 900,  opacity: [0, 1], transform: ["translate(-28px, 20px)", "translate(0, 0)"], filter: ["blur(6px)", "blur(0px)"] },
-  media: { duration: 1150, opacity: [0, 1], transform: ["translateY(24px) scale(1.02)", "translateY(0) scale(1)"], filter: ["blur(10px)", "blur(0px)"], clipPath: ["inset(10% 10% 10% 10% round 20px)", "inset(0% 0% 0% 0% round 20px)"] }
-};
+// Reveal durations per variant (motion itself lives in style.css).
+// CSS transitions, not WAAPI: WAAPI rendering/.finished are unreliable
+// in some engines (notably Safari/WebKit), transitions are universal.
+const REVEAL_DURATIONS = { hero: 1150, title: 850, rise: 950, card: 1050, item: 900, media: 1150 };
 
 const pendingReveals = new Set();
 const claimedReveals = new Set();
@@ -350,7 +347,8 @@ let sweepTimer = null;
 function settleReveal(el) {
   pendingReveals.delete(el);
   claimedReveals.add(el);
-  el.classList.add("is-in");
+  el.style.removeProperty("--d");
+  el.classList.add("is-in", "settled");
 }
 
 // Elements skipped by an instant jump (anchor nav, restored scroll) settle
@@ -379,47 +377,28 @@ function playReveal(el, delay) {
   if (claimedReveals.has(el)) return;
   claimedReveals.add(el);
   pendingReveals.delete(el);
-  if (prefersReducedMotion || !el.animate) { settleReveal(el); return; }
 
-  const variant = REVEAL_VARIANTS[el.dataset.reveal] || REVEAL_VARIANTS.rise;
-  const { duration, ...frames } = variant;
-  const timing = { duration, delay, easing: REVEAL_EASING, fill: "backwards" };
+  const duration = prefersReducedMotion ? 350 : (REVEAL_DURATIONS[el.dataset.reveal] || 950);
+  const effectiveDelay = prefersReducedMotion ? 0 : delay;
 
-  let anim;
-  try {
-    anim = el.animate(frames, timing);
-  } catch {
-    // Some engines reject filter/clip-path keyframes — retry with the
-    // essential opacity/transform frames instead of settling instantly.
-    try {
-      anim = el.animate({ opacity: frames.opacity, transform: frames.transform }, timing);
-    } catch {
-      settleReveal(el);
-      return;
-    }
-  }
+  el.style.setProperty("--d", `${effectiveDelay}ms`);
+  void el.offsetWidth; // commit the delay before the class change
+  el.classList.add("is-in");
 
-  if (el.dataset.reveal === "media") {
-    try {
-      const img = el.querySelector("img");
-      const imgAnim = img?.animate(
-        { transform: ["scale(1.12)", "scale(1)"] },
-        { duration: duration + 150, delay, easing: REVEAL_EASING, fill: "backwards" }
-      );
-      imgAnim?.finished.then(() => imgAnim.cancel()).catch(() => {});
-    } catch { /* decorative only — never block the main reveal */ }
-  }
-
-  // Safety: if the finished promise never resolves (hidden tab, engine
-  // quirks), settle anyway rather than leaving the element invisible.
-  const killer = setTimeout(() => {
-    settleReveal(el);
-    try { anim.cancel(); } catch { /* already finished */ }
-  }, duration + delay + 600);
-
-  anim.finished
-    .then(() => { clearTimeout(killer); settleReveal(el); anim.cancel(); })
-    .catch(() => { clearTimeout(killer); settleReveal(el); });
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    el.classList.add("settled");
+    el.style.removeProperty("--d");
+  };
+  el.addEventListener("transitionend", function onEnd(e) {
+    if (e.propertyName !== "opacity") return;
+    el.removeEventListener("transitionend", onEnd);
+    finish();
+  });
+  // Safety net if transitionend is missed (hidden tab, interrupted styles).
+  setTimeout(finish, duration + effectiveDelay + 250);
 }
 
 function setupAnimations() {
@@ -427,7 +406,7 @@ function setupAnimations() {
   const revealEls = [...document.querySelectorAll("[data-reveal]")];
   revealEls.forEach((el) => pendingReveals.add(el));
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window) || !Element.prototype.animate) {
+  if (!("IntersectionObserver" in window)) {
     revealEls.forEach(settleReveal);
   } else {
     const order = new Map(revealEls.map((el, i) => [el, i]));
