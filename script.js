@@ -1,4 +1,6 @@
 const MOBILE_BREAKPOINT = 768;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REVEAL_EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200">' +
@@ -10,9 +12,9 @@ const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
 const projects = [
 {
 title: "WinSet – Windows Toolkit",
-description: "Windows tuning toolkit for gamers & devs — one-click configuration presets built around registry changes and admin-rights boundaries. The project closest to endpoint administration work.",
+description: "Windows configuration toolkit in Rust — export/import settings with one click, one-click presets (gaming, privacy, performance), and Winget app backup/restore. The project closest to endpoint administration work.",
 link: "https://github.com/enricjake/WinSet",
-technologies: ["Python", "Tkinter", "pywin32"],
+technologies: ["Rust", "eframe", "Win32"],
 category: "desktop",
 featured: true,
 img: "https://wallpapercave.com/wp/wp9378857.jpg"
@@ -93,9 +95,10 @@ contactForm: document.getElementById("contactForm"),
 year: document.getElementById("year"),
 header: document.querySelector("header"),
 navLinks: document.querySelectorAll("nav a"),
-sections: document.querySelectorAll("section:not(.hero)"),
-footer: document.querySelector("footer"),
-social: document.querySelector(".social")
+sections: document.querySelectorAll("section[id]"),
+timeline: document.querySelector(".timeline"),
+timelineProgress: document.getElementById("timelineProgress"),
+fadeSections: document.querySelectorAll("section:not(.hero)")
 };
 
 function renderProjects() {
@@ -106,6 +109,7 @@ function renderProjects() {
   projects.forEach((project) => {
     const card = document.createElement("a");
     card.className = "project-card" + (project.featured ? " featured" : "");
+    card.dataset.reveal = "card";
     card.href = project.link;
     card.target = "_blank";
     card.rel = "noopener";
@@ -146,35 +150,40 @@ function renderProjects() {
 }
 
 function setupCardTilt(card) {
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-let ticking = false;
-let lastX = 0;
-let lastY = 0;
+  // Tilt only for precise pointers; touch/stylus taps would stick mid-tilt.
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let frame = null;
+  let lastX = 0;
+  let lastY = 0;
 
-card.addEventListener("mousemove", (e) => {
-lastX = e.clientX;
-lastY = e.clientY;
-if (!ticking) {
-ticking = true;
-card.classList.remove("tilt-reset");
-requestAnimationFrame(() => {
-const rect = card.getBoundingClientRect();
-const x = lastX - rect.left;
-const y = lastY - rect.top;
-const centerX = rect.width / 2;
-const centerY = rect.height / 2;
-const rotateX = ((y - centerY) / centerY) * -8;
-const rotateY = ((x - centerX) / centerX) * 8;
-card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.02)`;
-ticking = false;
-});
-}
-});
+  card.addEventListener("mouseenter", () => {
+    card.classList.add("tilting");
+    card.classList.remove("tilt-reset");
+  });
 
-card.addEventListener("mouseleave", () => {
-card.classList.add("tilt-reset");
-card.style.transform = "";
-});
+  card.addEventListener("mousemove", (e) => {
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      const rect = card.getBoundingClientRect();
+      const rotateX = (((lastY - rect.top) / rect.height) - 0.5) * -6;
+      const rotateY = (((lastX - rect.left) / rect.width) - 0.5) * 6;
+      card.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`);
+    });
+  });
+
+  card.addEventListener("mouseleave", () => {
+    if (frame) { cancelAnimationFrame(frame); frame = null; }
+    card.classList.remove("tilting");
+    card.classList.add("tilt-reset");
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+    setTimeout(() => card.classList.remove("tilt-reset"), 450);
+  });
 }
 
 function scrollToSection(e) {
@@ -205,8 +214,6 @@ closeMobileMenu();
 }
 }
 
-let heroHidden = false;
-
 function handleScroll() {
 const scrollY = window.scrollY;
 if (elements.backTop) {
@@ -218,14 +225,46 @@ if (elements.header) {
 elements.header.classList.toggle("scrolled", scrollY > 50);
 }
 
-const hero = document.getElementById("home");
-if (hero) {
-const hide = scrollY > 120;
-if (hide !== heroHidden) {
-heroHidden = hide;
-hero.classList.toggle("hero-hidden", hide);
+updateTimelineProgress();
+updateSectionFades();
 }
+
+// Scroll-scrubbed section fade in/out: sections fade and rise as they enter
+// from the bottom edge and fade out as they leave the top — continuously
+// tied to scroll position (transform/opacity only, no blur repaint).
+// Geometry uses offsetTop/offsetHeight so the applied transform can't
+// feed back into the measurement.
+function updateSectionFades() {
+  if (prefersReducedMotion) return;
+  const vh = window.innerHeight;
+  const scrollY = window.scrollY;
+  const sections = elements.fadeSections;
+  if (!sections?.length) return;
+
+  const geometry = [...sections].map((s) => {
+    const top = s.offsetTop - scrollY;
+    return { top, bottom: top + s.offsetHeight };
+  });
+
+  sections.forEach((s, i) => {
+    const { top, bottom } = geometry[i];
+    const enter = Math.min(1, Math.max(0, (vh - top) / (vh * 0.55)));
+    const exit = Math.min(1, Math.max(0, bottom / (vh * 0.55)));
+    const f = Math.min(enter, exit);
+    s.style.opacity = (0.12 + 0.88 * f).toFixed(3);
+    s.style.transform = `translateY(${((1 - f) * 36).toFixed(1)}px)`;
+  });
 }
+
+function updateTimelineProgress() {
+const tl = elements.timeline;
+const bar = elements.timelineProgress;
+if (!tl || !bar) return;
+if (prefersReducedMotion) { bar.style.transform = "scaleY(1)"; return; }
+const rect = tl.getBoundingClientRect();
+if (!rect.height) return;
+const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - rect.top) / rect.height));
+bar.style.transform = `scaleY(${progress})`;
 }
 
 async function handleFormSubmit(e) {
@@ -265,6 +304,7 @@ showModal();
 } else throw new Error();
 } catch (err) {
   console.error("Form submission failed:", err);
+elements.contactForm.querySelector(".form-error")?.remove();
 const errorEl = document.createElement("p");
 errorEl.className = "form-error";
 errorEl.textContent = "Failed to send. Please try again.";
@@ -285,26 +325,123 @@ function hideModal() {
 elements.thankYouModal?.classList.remove("active");
 }
 
+// Reveal variants: travel + blur-to-sharp on an expo-out curve, played once.
+// Blur is cleared when the WAAPI effect is cancelled on finish so the GPU
+// cost lasts only as long as the motion.
+const REVEAL_VARIANTS = {
+  hero:  { duration: 1150, opacity: [0, 1], transform: ["translateY(48px) scale(0.985)", "translateY(0) scale(1)"], filter: ["blur(12px)", "blur(0px)"] },
+  title: { duration: 850,  opacity: [0, 1], transform: ["translateY(24px)", "translateY(0)"], filter: ["blur(8px)", "blur(0px)"] },
+  rise:  { duration: 950,  opacity: [0, 1], transform: ["translateY(36px)", "translateY(0)"], filter: ["blur(10px)", "blur(0px)"] },
+  card:  { duration: 1050, opacity: [0, 1], transform: ["translateY(44px) scale(0.965)", "translateY(0) scale(1)"], filter: ["blur(8px)", "blur(0px)"] },
+  item:  { duration: 900,  opacity: [0, 1], transform: ["translate(-28px, 20px)", "translate(0, 0)"], filter: ["blur(6px)", "blur(0px)"] },
+  media: { duration: 1150, opacity: [0, 1], transform: ["translateY(24px) scale(1.02)", "translateY(0) scale(1)"], filter: ["blur(10px)", "blur(0px)"], clipPath: ["inset(10% 10% 10% 10% round 20px)", "inset(0% 0% 0% 0% round 20px)"] }
+};
+
+const pendingReveals = new Set();
+const claimedReveals = new Set();
+let sweepTimer = null;
+
+function settleReveal(el) {
+  pendingReveals.delete(el);
+  claimedReveals.add(el);
+  el.classList.add("is-in");
+}
+
+// Elements skipped by an instant jump (anchor nav, restored scroll) settle
+// instantly instead of staying hidden above the viewport. Elements actually
+// in view but missed by the shrunken observer root (the footer line at max
+// scroll can never enter a root shrunk from the bottom) still play.
+function sweepPassedReveals() {
+  pendingReveals.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom < 0) settleReveal(el);
+    else if (rect.top < window.innerHeight && rect.bottom > 0) playReveal(el, 0);
+  });
+}
+
+function scheduleSweep() {
+  clearTimeout(sweepTimer);
+  sweepTimer = setTimeout(sweepPassedReveals, 180);
+}
+
+function playReveal(el, delay) {
+  if (claimedReveals.has(el)) return;
+  claimedReveals.add(el);
+  pendingReveals.delete(el);
+  if (prefersReducedMotion || !el.animate) { settleReveal(el); return; }
+
+  const variant = REVEAL_VARIANTS[el.dataset.reveal] || REVEAL_VARIANTS.rise;
+  const { duration, ...frames } = variant;
+  try {
+    const anim = el.animate(frames, { duration, delay, easing: REVEAL_EASING, fill: "backwards" });
+
+    if (el.dataset.reveal === "media") {
+      const img = el.querySelector("img");
+      const imgAnim = img?.animate(
+        { transform: ["scale(1.12)", "scale(1)"] },
+        { duration: duration + 150, delay, easing: REVEAL_EASING, fill: "backwards" }
+      );
+      imgAnim?.finished.then(() => imgAnim.cancel()).catch(() => {});
+    }
+
+    anim.finished
+      .then(() => { settleReveal(el); anim.cancel(); })
+      .catch(() => settleReveal(el));
+  } catch {
+    settleReveal(el);
+  }
+}
+
 function setupAnimations() {
-  const observer = new IntersectionObserver((entries) => {
+  // Re-query: project cards are rendered before this runs.
+  const revealEls = [...document.querySelectorAll("[data-reveal]")];
+  revealEls.forEach((el) => pendingReveals.add(el));
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window) || !Element.prototype.animate) {
+    revealEls.forEach(settleReveal);
+  } else {
+    const order = new Map(revealEls.map((el, i) => [el, i]));
+
+    // Per-element observer: each element animates as IT enters (last round's
+    // per-section 6% trigger fired long before lower cards were on screen).
+    // Stagger is relative to the batch entering together, sorted in DOM
+    // order, so a lone card animates immediately with no artificial delay.
+    const observer = new IntersectionObserver((entries) => {
+      const entering = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => order.get(a.target) - order.get(b.target));
+
+      entering.forEach((entry, i) => {
+        playReveal(entry.target, Math.min(i * 70, 350));
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -18% 0px" });
+
+    revealEls.forEach((el) => observer.observe(el));
+    setTimeout(sweepPassedReveals, 400);
+    window.addEventListener("scrollend", sweepPassedReveals, { passive: true });
+  }
+
+  setupScrollspy();
+}
+
+function setupScrollspy() {
+  const links = new Map(
+    [...elements.navLinks].map((a) => [a.getAttribute("href")?.slice(1), a])
+  );
+  const spy = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      const el = entry.target;
-      el.classList.add("visible");
-      el.classList.remove("fade-out");
-      if (el.id === "work") {
-        el.querySelectorAll(".project-card").forEach((card, i) => {
-          card.style.transitionDelay = `${i * 0.08}s`;
-          card.classList.add("revealed");
-        });
-      }
-      observer.unobserve(el);
+      links.forEach((link, id) => {
+        const active = id === entry.target.id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
     });
-  }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+  }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
 
-  elements.sections.forEach((s) => observer.observe(s));
-  if (elements.footer) observer.observe(elements.footer);
-  if (elements.social) observer.observe(elements.social);
+  elements.sections.forEach((s) => spy.observe(s));
 }
 
 const debounce = (fn, ms) => {
@@ -347,16 +484,19 @@ document.addEventListener("keydown", e => e.key === "Escape" && hideModal());
 
   let scrollTicking = false;
   window.addEventListener("scroll", () => {
+    scheduleSweep();
     if (!scrollTicking) {
       scrollTicking = true;
       requestAnimationFrame(() => { handleScroll(); scrollTicking = false; });
     }
-  });
+  }, { passive: true });
+  handleScroll();
 elements.backTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 window.addEventListener("resize", debounce(() => {
 if (window.innerWidth > MOBILE_BREAKPOINT) {
 elements.mainNav?.classList.remove("active");
 }
+handleScroll();
 }, 150));
 });
