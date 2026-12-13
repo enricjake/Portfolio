@@ -462,6 +462,7 @@ section {
 .skill-card-terminal .chip-list li { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
 
 /* ---------- experience timeline ---------- */
+.timeline-wrap { position: relative; }
 .timeline {
   list-style: none;
   border-left: 2px solid var(--border);
@@ -470,11 +471,10 @@ section {
   display: flex;
   flex-direction: column;
   gap: 34px;
-  position: relative;
 }
 .timeline-progress {
   position: absolute;
-  left: -2px;
+  left: 8px;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -546,7 +546,6 @@ section {
   overflow: hidden;
   transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
-  will-change: transform;
 }
 .project-card:hover {
   border-color: var(--border-strong);
@@ -827,4 +826,18 @@ footer p { color: var(--muted); font-size: 0.88rem; }
   .timeline-progress { transform: scaleY(1); }
   .cursor { animation: none; }
   .status-dot { animation: none; }
+}
+
+/* ---------- print: undo scroll-scrubbed inline opacity/transform ---------- */
+@media print {
+  body { background: #fff; color: #111; }
+  header, #backTop, .animated-bg, .contact-form, .modal-overlay, .skip-link { display: none !important; }
+  section[id], [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .timeline-progress { display: none; }
 }

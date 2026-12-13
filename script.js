@@ -101,7 +101,7 @@ navLinks: document.querySelectorAll("nav a"),
 sections: document.querySelectorAll("section[id]"),
 timeline: document.querySelector(".timeline"),
 timelineProgress: document.getElementById("timelineProgress"),
-fadeSections: document.querySelectorAll("section[id]")
+fadeSections: [...document.querySelectorAll("section[id]")]
 };
 
 function renderProjects() {
@@ -244,7 +244,7 @@ function updateSectionFades() {
   if (cssScrollDriven) return; // CSS animation-timeline handles it
   const vh = window.innerHeight;
   const scrollY = window.scrollY;
-  const sections = [...elements.fadeSections];
+  const sections = elements.fadeSections;
   if (!sections.length) return;
 
   // t[i] = crossfade progress at the boundary below section i (0 = boundary
@@ -390,17 +390,18 @@ function playReveal(el, delay) {
   el.classList.add("is-in");
 
   let finished = false;
+  const onEnd = (e) => {
+    if (e.propertyName !== "opacity") return;
+    finish();
+  };
   const finish = () => {
     if (finished) return;
     finished = true;
+    el.removeEventListener("transitionend", onEnd);
     el.classList.add("settled");
     el.style.removeProperty("--d");
   };
-  el.addEventListener("transitionend", function onEnd(e) {
-    if (e.propertyName !== "opacity") return;
-    el.removeEventListener("transitionend", onEnd);
-    finish();
-  });
+  el.addEventListener("transitionend", onEnd);
   // Safety net if transitionend is missed (hidden tab, interrupted styles).
   setTimeout(finish, duration + effectiveDelay + 250);
 }
@@ -410,7 +411,7 @@ function setupAnimations() {
   const revealEls = [...document.querySelectorAll("[data-reveal]")];
   revealEls.forEach((el) => pendingReveals.add(el));
 
-  if (!("IntersectionObserver" in window)) {
+  if (typeof window.IntersectionObserver !== "function") {
     revealEls.forEach(settleReveal);
   } else {
     const order = new Map(revealEls.map((el, i) => [el, i]));
@@ -441,6 +442,7 @@ function setupAnimations() {
 }
 
 function setupScrollspy() {
+  if (typeof window.IntersectionObserver !== "function") return;
   const links = new Map(
     [...elements.navLinks].map((a) => [a.getAttribute("href")?.slice(1), a])
   );

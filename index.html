@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
 <script>document.documentElement.classList.add("js");</script>
 <noscript><style>[data-reveal]{opacity:1 !important}</style></noscript>
-<link rel="stylesheet" href="style.css?v=anim5"/>
+<link rel="stylesheet" href="style.css?v=anim6"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
 </nav>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <section id="home" class="hero">
 <div class="hero-grid">
 <div class="hero-copy">
@@ -167,7 +167,7 @@
 
 <section id="experience">
 <h2 class="section-title" data-reveal="title"><span class="section-prompt" aria-hidden="true">$</span> Experience</h2>
-<ol class="timeline"><span class="timeline-progress" id="timelineProgress" aria-hidden="true"></span>
+<div class="timeline-wrap"><span class="timeline-progress" id="timelineProgress" aria-hidden="true"></span><ol class="timeline">
 
 <li class="timeline-item" data-reveal="item">
 <div class="timeline-meta"><span class="timeline-date">11/2025 &ndash; 04/2026</span><span class="timeline-place">Edmonton, AB</span></div>
@@ -208,7 +208,7 @@
 </ul>
 </li>
 
-</ol>
+</ol></div>
 </section>
 
 <section id="work">
@@ -263,7 +263,7 @@
 
 <button id="backTop" aria-label="Back to top">&uarr;</button>
 
-<div id="thankYouModal" class="modal-overlay">
+<div id="thankYouModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle">
 <div class="modal-content">
 <div class="modal-icon">
 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -271,12 +271,12 @@
 <polyline points="22 4 12 14.01 9 11.01"></polyline>
 </svg>
 </div>
-<h3>Message sent</h3>
+<h3 id="thankYouTitle">Message sent</h3>
 <p>Thanks for reaching out — your message has been received.</p>
 <button id="closeModal" class="modal-close-btn">Got it!</button>
 </div>
 </div>
 
-<script src="script.js?v=anim5"></script>
+<script src="script.js?v=anim6"></script>
 </body>
 </html>
