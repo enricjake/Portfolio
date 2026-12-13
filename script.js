@@ -98,7 +98,7 @@ navLinks: document.querySelectorAll("nav a"),
 sections: document.querySelectorAll("section[id]"),
 timeline: document.querySelector(".timeline"),
 timelineProgress: document.getElementById("timelineProgress"),
-fadeSections: document.querySelectorAll("section:not(.hero)")
+fadeSections: document.querySelectorAll("section[id]")
 };
 
 function renderProjects() {
@@ -248,11 +248,11 @@ function updateSectionFades() {
 
   sections.forEach((s, i) => {
     const { top, bottom } = geometry[i];
-    const enter = Math.min(1, Math.max(0, (vh - top) / (vh * 0.55)));
-    const exit = Math.min(1, Math.max(0, bottom / (vh * 0.55)));
+    const enter = Math.min(1, Math.max(0, (vh - top) / (vh * 0.85)));
+    const exit = Math.min(1, Math.max(0, bottom / (vh * 0.85)));
     const f = Math.min(enter, exit);
-    s.style.opacity = (0.12 + 0.88 * f).toFixed(3);
-    s.style.transform = `translateY(${((1 - f) * 36).toFixed(1)}px)`;
+    s.style.opacity = (0.06 + 0.94 * f).toFixed(3);
+    s.style.transform = `translateY(${((1 - f) * 44).toFixed(1)}px)`;
   });
 }
 
@@ -352,10 +352,15 @@ function settleReveal(el) {
 // in view but missed by the shrunken observer root (the footer line at max
 // scroll can never enter a root shrunk from the bottom) still play.
 function sweepPassedReveals() {
+  const vh = window.innerHeight;
+  const nearPageBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 40;
   pendingReveals.forEach((el) => {
     const rect = el.getBoundingClientRect();
     if (rect.bottom < 0) settleReveal(el);
-    else if (rect.top < window.innerHeight && rect.bottom > 0) playReveal(el, 0);
+    // Play only once the element reaches the same trigger zone as the
+    // observer (62% line), or anywhere in view at the very page bottom
+    // (footer line can never reach the trigger zone at max scroll).
+    else if (rect.bottom > 0 && (rect.top < vh * 0.62 || nearPageBottom)) playReveal(el, 0);
   });
 }
 
@@ -372,24 +377,43 @@ function playReveal(el, delay) {
 
   const variant = REVEAL_VARIANTS[el.dataset.reveal] || REVEAL_VARIANTS.rise;
   const { duration, ...frames } = variant;
-  try {
-    const anim = el.animate(frames, { duration, delay, easing: REVEAL_EASING, fill: "backwards" });
+  const timing = { duration, delay, easing: REVEAL_EASING, fill: "backwards" };
 
-    if (el.dataset.reveal === "media") {
+  let anim;
+  try {
+    anim = el.animate(frames, timing);
+  } catch {
+    // Some engines reject filter/clip-path keyframes — retry with the
+    // essential opacity/transform frames instead of settling instantly.
+    try {
+      anim = el.animate({ opacity: frames.opacity, transform: frames.transform }, timing);
+    } catch {
+      settleReveal(el);
+      return;
+    }
+  }
+
+  if (el.dataset.reveal === "media") {
+    try {
       const img = el.querySelector("img");
       const imgAnim = img?.animate(
         { transform: ["scale(1.12)", "scale(1)"] },
         { duration: duration + 150, delay, easing: REVEAL_EASING, fill: "backwards" }
       );
       imgAnim?.finished.then(() => imgAnim.cancel()).catch(() => {});
-    }
-
-    anim.finished
-      .then(() => { settleReveal(el); anim.cancel(); })
-      .catch(() => settleReveal(el));
-  } catch {
-    settleReveal(el);
+    } catch { /* decorative only — never block the main reveal */ }
   }
+
+  // Safety: if the finished promise never resolves (hidden tab, engine
+  // quirks), settle anyway rather than leaving the element invisible.
+  const killer = setTimeout(() => {
+    settleReveal(el);
+    try { anim.cancel(); } catch { /* already finished */ }
+  }, duration + delay + 600);
+
+  anim.finished
+    .then(() => { clearTimeout(killer); settleReveal(el); anim.cancel(); })
+    .catch(() => { clearTimeout(killer); settleReveal(el); });
 }
 
 function setupAnimations() {
@@ -404,6 +428,8 @@ function setupAnimations() {
 
     // Per-element observer: each element animates as IT enters (last round's
     // per-section 6% trigger fired long before lower cards were on screen).
+    // Trigger zone is the 62% viewport line, so the animation plays while
+    // the element is comfortably in view — not at the bottom edge.
     // Stagger is relative to the batch entering together, sorted in DOM
     // order, so a lone card animates immediately with no artificial delay.
     const observer = new IntersectionObserver((entries) => {
@@ -415,7 +441,7 @@ function setupAnimations() {
         playReveal(entry.target, Math.min(i * 70, 350));
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0, rootMargin: "0px 0px -18% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -38% 0px" });
 
     revealEls.forEach((el) => observer.observe(el));
     setTimeout(sweepPassedReveals, 400);
