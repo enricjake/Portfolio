@@ -229,30 +229,36 @@ updateTimelineProgress();
 updateSectionFades();
 }
 
-// Scroll-scrubbed section fade in/out: sections fade and rise as they enter
-// from the bottom edge and fade out as they leave the top — continuously
-// tied to scroll position (transform/opacity only, no blur repaint).
+// Linked section crossfade, scrubbed by scroll position: as the boundary
+// between two sections rises through the viewport (78% -> 22% of viewport
+// height), the outgoing section fades/translates out while the incoming
+// one fades/translates in, with complementary opacity. The first section
+// (#home) has no entry boundary: it starts fully visible, fades out as
+// About enters, and fades back in only when scrolling back up to it.
 // Geometry uses offsetTop/offsetHeight so the applied transform can't
 // feed back into the measurement.
 function updateSectionFades() {
   if (prefersReducedMotion) return;
   const vh = window.innerHeight;
   const scrollY = window.scrollY;
-  const sections = elements.fadeSections;
-  if (!sections?.length) return;
+  const sections = [...elements.fadeSections];
+  if (!sections.length) return;
 
-  const geometry = [...sections].map((s) => {
-    const top = s.offsetTop - scrollY;
-    return { top, bottom: top + s.offsetHeight };
+  // t[i] = crossfade progress at the boundary below section i (0 = boundary
+  // at 78% vh, 1 = boundary at 22% vh).
+  const t = sections.slice(0, -1).map((s) => {
+    const boundaryY = s.offsetTop + s.offsetHeight - scrollY;
+    return Math.min(1, Math.max(0, (vh * 0.78 - boundaryY) / (vh * 0.56)));
   });
 
   sections.forEach((s, i) => {
-    const { top, bottom } = geometry[i];
-    const enter = Math.min(1, Math.max(0, (vh - top) / (vh * 0.85)));
-    const exit = Math.min(1, Math.max(0, bottom / (vh * 0.85)));
-    const f = Math.min(enter, exit);
-    s.style.opacity = (0.06 + 0.94 * f).toFixed(3);
-    s.style.transform = `translateY(${((1 - f) * 44).toFixed(1)}px)`;
+    const enterF = i === 0 ? 1 : t[i - 1];
+    const exitF = i === sections.length - 1 ? 1 : 1 - t[i];
+    const f = Math.min(enterF, exitF);
+    s.style.opacity = (0.05 + 0.95 * f).toFixed(3);
+    // Entering sections rise from below; leaving sections drift up and out.
+    const dy = (1 - enterF) * 44 - (1 - exitF) * 44;
+    s.style.transform = `translateY(${dy.toFixed(1)}px)`;
   });
 }
 
