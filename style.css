@@ -219,7 +219,7 @@ section {
     animation-timeline: view(block);
     animation-range: cover 0% cover 100%;
   }
-  section.hero { animation-name: heroCrossfade; }
+  section.hero { animation-name: heroCrossfade; animation-range: cover 65% cover 100%; }
 }
 @keyframes sectionCrossfade {
   0%   { opacity: 0.05; transform: translateY(44px); }
@@ -228,8 +228,11 @@ section {
   100% { opacity: 0.05; transform: translateY(-44px); }
 }
 @keyframes heroCrossfade {
-  0%, 55% { opacity: 1; transform: translateY(0); }
-  100%    { opacity: 0.05; transform: translateY(-44px); }
+  /* Range starts at cover 65% (see animation-range above): load-time
+     cover progress is vh/(vh+heroH), at most ~65% on tall viewports, so
+     Home starts fully opaque and only fades out once scrolling begins. */
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.05; transform: translateY(-44px); }
 }
 
 .section-title {

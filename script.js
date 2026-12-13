@@ -248,10 +248,14 @@ function updateSectionFades() {
   if (!sections.length) return;
 
   // t[i] = crossfade progress at the boundary below section i (0 = boundary
-  // at 78% vh, 1 = boundary at 22% vh).
-  const t = sections.slice(0, -1).map((s) => {
+  // at 78% vh, 1 = boundary at 22% vh). For #home's boundary, if the hero is
+  // shorter than the viewport its boundary starts inside the zone at load;
+  // anchor the zone there so Home starts fully opaque and only fades out
+  // once scrolling actually moves the boundary up from its load position.
+  const t = sections.slice(0, -1).map((s, i) => {
     const boundaryY = s.offsetTop + s.offsetHeight - scrollY;
-    return Math.min(1, Math.max(0, (vh * 0.78 - boundaryY) / (vh * 0.56)));
+    const zoneStart = i === 0 && s.offsetHeight < vh ? s.offsetHeight : vh * 0.78;
+    return Math.min(1, Math.max(0, (zoneStart - boundaryY) / (vh * 0.56)));
   });
 
   sections.forEach((s, i) => {
