@@ -1,0 +1,74 @@
+[
+  {
+    "title": "WinSet – Windows Toolkit",
+    "description": "Windows configuration toolkit in Rust — export/import settings with one click, one-click presets (gaming, privacy, performance), and Winget app backup/restore. The project closest to endpoint administration work.",
+    "link": "https://github.com/enricjake/WinSet",
+    "technologies": ["Rust", "eframe", "Win32"],
+    "category": "desktop",
+    "featured": true,
+    "img": "https://wallpapercave.com/wp/wp9378857.jpg"
+  },
+  {
+    "title": "Bongolicious Cat",
+    "description": "Addictive cat clicker with upgrades & prestige system.",
+    "link": "https://enricjake.github.io/BongoliciousCat/",
+    "technologies": ["JavaScript", "Canvas", "CSS"],
+    "category": "web",
+    "featured": false,
+    "img": "https://wallpapers-clan.com/wp-content/uploads/2024/03/bongo-cat-meme-gif-desktop-wallpaper-preview.gif"
+  },
+  {
+    "title": "Simple Trivia",
+    "description": "Multi-category quiz with local high-score storage.",
+    "link": "https://enricjake.github.io/SimpleTriviaGame/",
+    "technologies": ["JavaScript", "DOM", "Web Storage"],
+    "category": "web",
+    "featured": false,
+    "img": "https://media.istockphoto.com/id/1469754711/vector/trivia-time-neon-sign-geometric-frame-decoration-quiz-show-label-on-brick-wall-vector-stock.jpg?s=612x612&w=0&k=20&c=7D-_PFacHKOD6pGYMaLa0FkR9PdKjXqmb1zZ4tIhEDQ="
+  },
+  {
+    "title": "Weather Electron",
+    "description": "Cross-platform desktop weather with city search.",
+    "link": "https://enricjake.github.io/SimpleWeatherApp/",
+    "technologies": ["Electron", "JS", "HTML"],
+    "category": "desktop",
+    "featured": false,
+    "img": "https://blog.afi.io/content/images/size/w2000/2025/04/gg-weather-icon-1--1-.png"
+  },
+  {
+    "title": "1942 — Arcade Shooter",
+    "description": "Browser-based tribute to Capcom's classic 1942 with barrel roll, combos & procedural audio.",
+    "link": "https://enricjake.github.io/1942/",
+    "technologies": ["HTML5 Canvas", "JavaScript", "Web Audio API"],
+    "category": "web",
+    "featured": false,
+    "img": "https://upload.wikimedia.org/wikipedia/en/5/52/1942_arcade_flyer.png"
+  },
+  {
+    "title": "CONTRA — Jungle Run & Gun",
+    "description": "Browser tribute to Konami's classic Contra with 8-directional aiming, 5 weapons, multi-level platforms & 3 stages.",
+    "link": "https://enricjake.github.io/Contra/",
+    "technologies": ["HTML5 Canvas", "JavaScript", "CSS"],
+    "category": "web",
+    "featured": false,
+    "img": "https://upload.wikimedia.org/wikipedia/en/6/65/Contra_cover.jpg"
+  },
+  {
+    "title": "Track & Field — 100m Dash",
+    "description": "Faithful 1:1 NES clone of Konami's classic sports game with alternating-button running physics and procedural Web Audio.",
+    "link": "https://enricjake.github.io/Track-Field/",
+    "technologies": ["HTML5 Canvas", "JavaScript", "Web Audio API"],
+    "category": "web",
+    "featured": false,
+    "img": "https://upload.wikimedia.org/wikipedia/en/thumb/1/1e/Track%26Field_arcadeflyer.png/250px-Track%26Field_arcadeflyer.png"
+  },
+  {
+    "title": "Neon Dasher",
+    "description": "Fast-paced neon arcade dodger — evade red obstacles and chase high scores.",
+    "link": "https://enricjake.github.io/Neon-Dasher/",
+    "technologies": ["HTML5 Canvas", "JavaScript", "CSS"],
+    "category": "web",
+    "featured": false,
+    "img": "assets/neon-dasher.png"
+  }
+]

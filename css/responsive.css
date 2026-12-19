@@ -1,0 +1,162 @@
+/* ---------- responsive ---------- */
+@media (max-width: 1020px) {
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .terminal {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 768px) {
+  #mobileMenuToggle {
+    display: flex;
+  }
+  nav ul {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+  }
+  nav ul.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+  nav ul a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+  }
+  nav ul a.active {
+    background: rgba(242, 181, 68, 0.12);
+  }
+  nav ul a::after {
+    display: none;
+  }
+  section {
+    padding: 64px 20px 24px;
+  }
+  .hero {
+    padding-top: 128px;
+  }
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .about-image {
+    max-width: 300px;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .project-card.featured {
+    grid-column: span 1;
+  }
+  .timeline {
+    padding-left: 24px;
+  }
+  .timeline-item::before {
+    left: -33px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stats {
+    gap: 18px;
+  }
+  .hero-actions .resume-btn,
+  .hero-actions .contact-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .terminal-body {
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Reduced motion: keep a short opacity-only fade (no travel, blur,
+     scale, or clip), instead of killing animation entirely — content
+     still reveals visibly, without vestibular triggers. */
+  .js [data-reveal] {
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: opacity 0.35s ease !important;
+    transition-delay: 0s !important;
+  }
+  .js .about-image img {
+    transform: none !important;
+    transition: none !important;
+  }
+  section[id] {
+    animation: none !important;
+  }
+  .timeline-progress {
+    transform: scaleY(1);
+  }
+  .cursor {
+    animation: none;
+  }
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* ---------- print: undo scroll-scrubbed inline opacity/transform ---------- */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+  header,
+  #backTop,
+  .animated-bg,
+  .contact-form,
+  .modal-overlay,
+  .skip-link {
+    display: none !important;
+  }
+  section[id],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .timeline-progress {
+    display: none;
+  }
+}
