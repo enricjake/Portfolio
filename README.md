@@ -7,18 +7,22 @@ Personal portfolio of Enric Esguerra — Systems Administrator (Edmonton, AB; op
 ## Project Structure
 
 ```
-├── index.html          # Main HTML document
+├── index.html          # Semantic one-page markup
 ├── style.css           # Entry point (imports CSS modules)
-├── script.js           # Vanilla JS — animations, interactions, project rendering
-├── projects.json       # Project data (title, description, link, tech stack, image)
+├── script.js           # Nav, scrollspy, Edmonton clock, projects, contact form, modal
+├── projects.json       # Project data (title, description, link, stack, preview)
 ├── css/
-│   ├── variables.css   # Design tokens (colors, spacing, radii, easing)
-│   ├── reset.css       # Base styles, skip link, animated background
-│   ├── layout.css      # Header, nav, section structure, typography
-│   ├── components.css  # All UI components (hero, cards, forms, modal, etc.)
-│   ├── animations.css  # Scroll reveal + section crossfade keyframes
-│   └── responsive.css  # Breakpoints, reduced-motion, print styles
-└── assets/             # Images, resume PDF
+│   ├── variables.css   # Design tokens (colors, spacing, radii, type, motion)
+│   ├── reset.css       # Base styles, focus states, skip link, LED mark
+│   ├── layout.css      # Header, nav, sections, footer
+│   ├── components.css  # Hero readout, cards, experience log, form, modal
+│   ├── animations.css  # Single entrance animation + reduced-motion overrides
+│   └── responsive.css  # Breakpoints and print styles
+└── assets/
+    ├── enric.jpg           # Portrait
+    ├── portfolio-hero.jpg  # 1200×630 Open Graph image
+    ├── resume.pdf          # One-page résumé
+    └── projects/           # 1200×750 WebP project previews
 ```
 
 ## Local Development
@@ -26,24 +30,32 @@ Personal portfolio of Enric Esguerra — Systems Administrator (Edmonton, AB; op
 Serve the directory with any static server:
 
 ```bash
-npx serve .
-# or
 python3 -m http.server 8000
+# or
+npx serve .
 ```
 
-Then open `http://localhost:3000` (or the port shown).
+Then open the port shown (for example `http://localhost:8000`).
 
-> **Note:** `projects.json` is fetched via `fetch()`, so a local server is required — opening `index.html` directly via `file://` will block the request due to CORS.
+> **Note:** The page loads `projects.json` with `fetch()`, so you need a local server — opening `index.html` directly via `file://` will block the request.
 
 ## Deployment
 
-Push to the `main` branch of `enricjake/Portfolio` — GitHub Pages serves from root automatically.
+Push to the `main` branch of `enricjake/Portfolio` — GitHub Pages serves from the repository root automatically. Bump the `?v=` query string on `style.css` and `script.js` in `index.html` when deploying CSS/JS changes so browsers pick up the new files.
 
 ## Customization
 
-- **Projects:** Edit `projects.json` — no code changes needed.
-- **Colors/spacing:** Edit `css/variables.css`.
-- **Add a section:** Add HTML to `index.html`, styles to `css/components.css`, any JS hooks to `script.js`.
+- **Projects:** Edit `projects.json` — no code changes needed. Each entry needs `title`, `description`, `link`, `technologies`, and `category`. Add either `shot` + `alt` (a preview image in `assets/projects/`) or a `plate` object (`name`, `desc`, `facts`) for a code-built spec plate when no screenshot exists. Set `"featured": true` for the wide card. Image load failures fall back to a spec plate automatically.
+- **Colors/type/spacing:** Edit `css/variables.css`.
+- **Content:** Edit sections in `index.html`; section styles live in `css/components.css`.
+- **Contact form:** Uses Formspree (`action` on `#contactForm` in `index.html`). Validation runs in `script.js`; without JS the form still submits natively.
+- **Behavior:** `script.js` handles the mobile menu, header hairline on scroll, scrollspy (`aria-current`), Edmonton clock, project rendering, form validation, and the thank-you modal (focus trap, Escape, scroll lock).
+
+## Conventions
+
+- One accent color (amber `#e9b04a`) against a neutral ink ramp; no gradients, glows, pulsing badges, scroll-driven fades, or tilt effects.
+- Motion stays limited to a short hero entrance and small control-state transitions; `prefers-reduced-motion` disables animation and smooth scrolling.
+- Content stays visible without JavaScript; the project list and live Edmonton clock rely on it.
 
 ## Author
 

@@ -4,29 +4,32 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Enric Esguerra – Systems Administrator</title>
-<meta name="description" content="Edmonton-based IT operations and support professional targeting Systems Administrator roles across Alberta & BC. Endpoints, ITAM, ticketing, automation — with homelab Linux/Windows evidence."/>
-<meta name="theme-color" content="#0a111e"/>
+<meta name="description" content="Edmonton-based IT operations and support professional targeting Systems Administrator roles across Alberta and BC. Endpoints, ITAM, ticketing and automation, backed by a documented homelab."/>
+<meta name="theme-color" content="#0b0d11"/>
+<meta name="color-scheme" content="dark"/>
 <meta property="og:title" content="Enric Esguerra – Systems Administrator"/>
-<meta property="og:description" content="IT operations and support professional — endpoints, ITAM, ticketing workflows, and automation. Edmonton, AB; open to Alberta & BC, on-site/hybrid/remote."/>
+<meta property="og:description" content="IT operations and support professional — endpoints, ITAM, ticketing workflows and automation. Edmonton, AB; open to Alberta and BC."/>
 <meta property="og:type" content="website"/>
+<meta property="og:url" content="https://enricjake.github.io/Portfolio/"/>
 <meta property="og:image" content="https://enricjake.github.io/Portfolio/assets/portfolio-hero.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Enric Esguerra – Systems Administrator"/>
+<meta name="twitter:description" content="IT operations and support professional — endpoints, ITAM, ticketing workflows and automation. Edmonton, AB; open to Alberta and BC."/>
+<meta name="twitter:image" content="https://enricjake.github.io/Portfolio/assets/portfolio-hero.jpg"/>
 <link rel="canonical" href="https://enricjake.github.io/Portfolio/"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230a111e'/><text x='50' y='68' font-size='52' font-family='monospace' fill='%23f2b544' text-anchor='middle'>&gt;_</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d11'/><rect x='23' y='23' width='18' height='18' rx='2' fill='%23e9b04a'/></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<script>document.documentElement.classList.add("js");</script>
-<noscript><style>[data-reveal]{opacity:1 !important}</style></noscript>
-<link rel="stylesheet" href="style.css?v=anim6"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=2"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="animated-bg" aria-hidden="true"></div>
 
-<header>
-<nav>
-<a href="#home" class="logo"><span class="logo-prompt" aria-hidden="true">&gt;_</span> enric.esguerra</a>
-<button id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+<header class="site-header" id="siteHeader">
+<nav aria-label="Primary">
+<a href="#home" class="logo"><span class="led" aria-hidden="true"></span>enric.esguerra</a>
+<button class="nav-toggle" id="mobileMenuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
 <ul id="mainNav">
 <li><a href="#about">About</a></li>
 <li><a href="#skills">Skills</a></li>
@@ -38,245 +41,278 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section id="home" class="hero">
+
+<section id="home" class="hero" aria-labelledby="heroTitle">
 <div class="hero-grid">
 <div class="hero-copy">
-<p class="hero-kicker" data-reveal="title"><span class="status-dot" aria-hidden="true"></span> Edmonton, AB &middot; Open to Alberta &amp; BC — on-site, hybrid, remote</p>
-<h1>
-<span class="hero-accent" data-reveal="hero">Enric Esguerra</span>
-<span class="hero-line" data-reveal="hero">Systems <span class="accent-serif">Administrator</span></span>
-</h1>
-<p class="hero-lede" data-reveal="hero">IT operations and support professional. I keep endpoints, accounts, and ticketing workflows running — and automate the repeat work — with a homelab-built foundation in Linux and Windows systems.</p>
-<div class="hero-actions" data-reveal="hero">
-<a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf" class="resume-btn">Download r&eacute;sum&eacute;</a>
-<a href="#skills" class="contact-btn">See SysAdmin skills</a>
+<p class="eyebrow enter" style="--d:0s"><span class="led" aria-hidden="true"></span>Available — Alberta &amp; BC · on-site, hybrid, remote</p>
+<h1 id="heroTitle" class="enter" style="--d:.04s">Enric Esguerra</h1>
+<p class="hero-role enter" style="--d:.08s">Systems administrator</p>
+<p class="hero-lede enter" style="--d:.12s">Fifteen years of hands-on IT support and operations. I keep endpoints, accounts and ticket queues running, and automate the repeat work — with a homelab-built foundation in Linux and Windows Server.</p>
+<div class="hero-actions enter" style="--d:.16s">
+<a class="btn btn-primary" href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf">Download résumé</a>
+<a class="btn btn-secondary" href="#skills">View skills</a>
 </div>
-<div class="hero-stats" data-reveal="hero" aria-label="Career highlights">
-<div><strong>95%</strong><span>CSAT — ecobee, within 6 months</span></div>
-<div><strong>~30</strong><span>devices tracked — ServiceNow ITAM, Stratix</span></div>
-<div><strong>~15%</strong><span>efficiency gain — Vanmok process automation</span></div>
+<ul class="hero-stats enter" style="--d:.2s" aria-label="Career highlights">
+<li><span class="stat-figure">95%</span><span class="stat-label">CSAT at ecobee, within six months</span></li>
+<li><span class="stat-figure">~30</span><span class="stat-label">devices tracked in ServiceNow ITAM</span></li>
+<li><span class="stat-figure">~15%</span><span class="stat-label">efficiency gain at Vanmok</span></li>
+</ul>
 </div>
+
+<aside class="readout enter" style="--d:.12s" aria-label="Profile summary">
+<div class="readout-head">
+<span class="readout-host">enric@edmonton</span>
+<span class="readout-clock" id="edmontonTime">MST</span>
 </div>
-<div class="terminal" data-reveal="hero" role="img" aria-label="Terminal-style summary: sysadmin candidate based in Edmonton, focused on endpoints, ITAM, ticketing and automation.">
-<div class="terminal-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="terminal-title">enric@edmonton: ~/career</span></div>
-<div class="terminal-body">
-<p><span class="term-prompt">$</span> whoami</p>
-<p class="term-out">enric — systems administrator (target role)</p>
-<p><span class="term-prompt">$</span> cat focus.txt</p>
-<p class="term-out">endpoints &middot; accounts &middot; ITAM &middot; ticketing<br/>automation &middot; documentation</p>
-<p><span class="term-prompt">$</span> date</p>
-<p class="term-out"><span id="edmontonTime">Edmonton, AB</span></p>
-<p><span class="term-prompt">$</span> <span class="cursor" aria-hidden="true">&#9608;</span></p>
-</div>
-</div>
+<dl class="readout-list">
+<div><dt>Role</dt><dd>Systems administrator</dd></div>
+<div><dt>Focus</dt><dd>Endpoints, accounts, ITAM, ticketing, automation</dd></div>
+<div><dt>Base</dt><dd>Edmonton, AB</dd></div>
+<div><dt>Experience</dt><dd>15+ years</dd></div>
+<div><dt>Stack</dt><dd>Microsoft 365, Azure, AWS, ServiceNow, Jira, Python</dd></div>
+<div><dt>Homelab</dt><dd>Linux server, Windows Server / Active Directory</dd></div>
+</dl>
+</aside>
 </div>
 </section>
 
 <section id="about">
-<div class="about">
-<div class="about-content" data-reveal="rise">
-<h2 class="section-title"><span class="section-prompt" aria-hidden="true">$</span> About</h2>
-<p>I'm Enric Esguerra, an Edmonton-based IT operations and support professional with 15+ years of hands-on computing and troubleshooting experience, and recent paid roles at ecobee, Stratix, and Vanmok.</p>
-<p>At Stratix I tracked IT assets in ServiceNow ITAM and coordinated endpoint and account work. At ecobee I resolved complex technical cases to a 95% CSAT. At Vanmok I automated repeat operational work across Jira, Zapier, and Python/JavaScript tooling — the kind of efficiency work I want to keep doing as a systems administrator.</p>
+<div class="section-head">
+<h2>About</h2>
+<p class="section-meta">Edmonton, AB</p>
+</div>
+<div class="about-grid">
+<div class="about-copy">
+<p>I'm Enric Esguerra, an Edmonton-based IT operations and support professional with 15+ years of hands-on computing and troubleshooting experience, and recent paid roles at ecobee, Stratix and Vanmok.</p>
+<p>At Stratix I tracked IT assets in ServiceNow ITAM and coordinated endpoint and account work. At ecobee I resolved complex technical cases to a 95% CSAT. At Vanmok I automated repeat operational work across Jira, Zapier and Python/JavaScript tooling — the kind of efficiency work I want to keep doing as a systems administrator.</p>
 <p>Alongside that, I run a documented homelab: Linux server administration (SSH hardening review, systemd/journal troubleshooting, user and permission audits) and a ground-up Windows Server / Active Directory lab. Everything claimed here traces to a role or a lab runbook.</p>
-<div class="project-tags" aria-label="Education and certifications">
-<span>NAIT — Associate Degree, IT Business Analysis (GPA 3.6)</span>
-<span>CompTIA A+</span>
-<span>CCAP Administrative Certificate</span>
 </div>
-</div>
-<div class="about-image" data-reveal="media">
-<a href="https://linkedin.com/in/enricesguerra" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-<img src="https://avatars.githubusercontent.com/u/43007050?s=400&amp;u=8d001fa6e6e07bb6f833e5d6e527dbce86820a69&amp;v=4" alt="Enric Esguerra"/>
+<div class="about-side">
+<a class="portrait" href="https://linkedin.com/in/enricesguerra" target="_blank" rel="noopener noreferrer" aria-label="Enric Esguerra on LinkedIn">
+<img src="assets/enric.jpg" alt="Enric Esguerra" width="263" height="263"/>
 </a>
+<ul class="credentials" aria-label="Education and certifications">
+<li><span class="cred-name">NAIT</span><span class="cred-detail">Associate Degree, IT Business Analysis — GPA 3.6</span></li>
+<li><span class="cred-name">CompTIA A+</span></li>
+<li><span class="cred-name">CCAP</span><span class="cred-detail">Administrative Certificate</span></li>
+</ul>
 </div>
 </div>
 </section>
 
 <section id="skills">
-<h2 class="section-title" data-reveal="title"><span class="section-prompt" aria-hidden="true">$</span> SysAdmin Skills</h2>
-<p class="section-intro" data-reveal="rise">What I can evidence today. Items marked <span class="badge badge-lab">lab / study</span> are being built hands-on in my homelab — the qualifier stays until a documented runbook supports it.</p>
+<div class="section-head">
+<h2>Skills</h2>
+<p class="section-meta">6 groups</p>
+</div>
+<p class="section-intro">What I can evidence today. Items marked <span class="level level-lab">lab</span> are being built hands-on in my homelab — the qualifier stays until a documented runbook supports it.</p>
 <div class="skills-grid">
 
-<article class="skill-card" data-reveal="card">
-<h3>Identity, Cloud &amp; Collaboration</h3>
-<ul class="chip-list">
-<li>Microsoft 365 <span class="badge">professional</span></li>
-<li>Azure / Azure SQL <span class="badge">professional</span></li>
-<li>AWS (Connect support) <span class="badge">professional</span></li>
-<li>Active Directory <span class="badge badge-lab">lab / study</span></li>
-<li>Entra ID <span class="badge badge-lab">lab / study</span></li>
-<li>Intune <span class="badge badge-lab">lab / study</span></li>
-<li>SharePoint <span class="badge badge-lab">lab / study</span></li>
-<li>Group Policy <span class="badge badge-lab">lab / study</span></li>
+<div class="skill-group">
+<h3>Identity, cloud &amp; collaboration</h3>
+<ul class="skill-list">
+<li><span>Microsoft 365</span><span class="level">professional</span></li>
+<li><span>Azure / Azure SQL</span><span class="level">professional</span></li>
+<li><span>AWS (Connect support)</span><span class="level">professional</span></li>
+<li><span>Active Directory</span><span class="level level-lab">lab</span></li>
+<li><span>Entra ID</span><span class="level level-lab">lab</span></li>
+<li><span>Intune</span><span class="level level-lab">lab</span></li>
+<li><span>SharePoint</span><span class="level level-lab">lab</span></li>
+<li><span>Group Policy</span><span class="level level-lab">lab</span></li>
 </ul>
-</article>
+</div>
 
-<article class="skill-card" data-reveal="card">
-<h3>Systems &amp; Operating Systems</h3>
-<ul class="chip-list">
-<li>Windows endpoints — deployment &amp; configuration <span class="badge">professional</span></li>
-<li>Linux (homelab server) — SSH hardening review, systemd/journal troubleshooting, user/permission audit <span class="badge">homelab</span></li>
-<li>Windows Server <span class="badge badge-lab">lab / study</span></li>
-<li>macOS, Android, iOS</li>
+<div class="skill-group">
+<h3>Systems &amp; operating systems</h3>
+<ul class="skill-list">
+<li><span>Windows endpoints — deployment &amp; configuration</span><span class="level">professional</span></li>
+<li><span>Linux homelab server — SSH hardening, systemd/journal, user audits</span><span class="level">homelab</span></li>
+<li><span>Windows Server</span><span class="level level-lab">lab</span></li>
+<li><span>macOS, Android, iOS</span></li>
 </ul>
-</article>
+</div>
 
-<article class="skill-card" data-reveal="card">
+<div class="skill-group">
 <h3>Networking</h3>
-<p class="skill-note">Homelab / study troubleshooting:</p>
-<ul class="chip-list">
-<li>LAN / WAN</li><li>VLANs</li><li>TCP/IP</li><li>DNS / DHCP</li><li>VPN</li><li>Firewall basics</li>
+<p class="skill-note">Homelab / study troubleshooting</p>
+<ul class="skill-list">
+<li><span>LAN / WAN</span></li>
+<li><span>VLANs</span></li>
+<li><span>TCP/IP</span></li>
+<li><span>DNS / DHCP</span></li>
+<li><span>VPN</span></li>
+<li><span>Firewall basics</span></li>
 </ul>
-</article>
+</div>
 
-<article class="skill-card" data-reveal="card">
-<h3>Automation &amp; Data</h3>
-<ul class="chip-list">
-<li>Python <span class="badge">professional</span></li>
-<li>JavaScript / TypeScript <span class="badge">professional</span></li>
-<li>SQL — SQL Server, Azure SQL, MySQL <span class="badge">professional</span></li>
-<li>Zapier &amp; Monday.com workflow automation <span class="badge">professional</span></li>
-<li>Git / GitHub</li>
+<div class="skill-group">
+<h3>Automation &amp; data</h3>
+<ul class="skill-list">
+<li><span>Python</span><span class="level">professional</span></li>
+<li><span>JavaScript / TypeScript</span><span class="level">professional</span></li>
+<li><span>SQL — SQL Server, Azure SQL, MySQL</span><span class="level">professional</span></li>
+<li><span>Zapier &amp; Monday.com workflow automation</span><span class="level">professional</span></li>
+<li><span>Git / GitHub</span></li>
 </ul>
-</article>
+</div>
 
-<article class="skill-card" data-reveal="card">
-<h3>ITSM &amp; Operations</h3>
-<ul class="chip-list">
-<li>ServiceNow ITAM <span class="badge">professional</span></li>
-<li>Salesforce <span class="badge">professional</span></li>
-<li>Jira / Atlassian, Zendesk, HelpScout <span class="badge">professional</span></li>
-<li>Technical documentation &amp; SOPs <span class="badge">professional</span></li>
-<li>Onboarding &amp; training delivery (Moodle, ServiceNow University) <span class="badge">professional</span></li>
+<div class="skill-group">
+<h3>ITSM &amp; operations</h3>
+<ul class="skill-list">
+<li><span>ServiceNow ITAM</span><span class="level">professional</span></li>
+<li><span>Salesforce</span><span class="level">professional</span></li>
+<li><span>Jira / Atlassian, Zendesk, HelpScout</span><span class="level">professional</span></li>
+<li><span>Technical documentation &amp; SOPs</span><span class="level">professional</span></li>
+<li><span>Onboarding &amp; training delivery</span><span class="level">professional</span></li>
 </ul>
-</article>
+</div>
 
-<article class="skill-card skill-card-terminal" data-reveal="card">
-<h3>Homelab Focus</h3>
-<ul class="chip-list">
-<li>Linux Server &mdash; Labs 01&ndash;04 documented</li>
-<li>Windows Server / AD &mdash; ground-up lab track W01&ndash;W10 in progress</li>
-<li>Read-only host fact-check scripts (Linux + Windows)</li>
-<li>AZ-104 (Azure Administrator) free-path study, in progress</li>
+<div class="skill-group">
+<h3>Homelab focus</h3>
+<ul class="skill-list">
+<li><span>Linux Server — Labs 01–04 documented</span></li>
+<li><span>Windows Server / AD — lab track W01–W10 in progress</span></li>
+<li><span>Read-only host fact-check scripts (Linux + Windows)</span></li>
+<li><span>AZ-104 (Azure Administrator) free-path study, in progress</span></li>
 </ul>
-</article>
+</div>
 
 </div>
 </section>
 
 <section id="experience">
-<h2 class="section-title" data-reveal="title"><span class="section-prompt" aria-hidden="true">$</span> Experience</h2>
-<div class="timeline-wrap"><span class="timeline-progress" id="timelineProgress" aria-hidden="true"></span><ol class="timeline">
+<div class="section-head">
+<h2>Experience</h2>
+<p class="section-meta">4 roles</p>
+</div>
+<ol class="log">
 
-<li class="timeline-item" data-reveal="item">
-<div class="timeline-meta"><span class="timeline-date">11/2025 &ndash; 04/2026</span><span class="timeline-place">Edmonton, AB</span></div>
-<h3>Operations Coordinator — Vanmok Leak Detection Technologies</h3>
+<li class="log-entry">
+<div class="log-time"><span>Nov 2025 – Apr 2026</span><span class="log-place">Edmonton, AB</span></div>
+<div class="log-body">
+<h3>Operations Coordinator</h3>
+<p class="log-org">Vanmok Leak Detection Technologies</p>
 <ul>
-<li>Designed company-wide business process models in Jira, improving cross-team efficiency and manual processing time by approximately 15%.</li>
-<li>Administered HelpScout and Zendesk; built workflow automations across Zapier, Monday.com, and Jira.</li>
+<li>Designed company-wide business process models in Jira, improving cross-team efficiency and manual processing time by about 15%.</li>
+<li>Administered HelpScout and Zendesk; built workflow automations across Zapier, Monday.com and Jira.</li>
 <li>Managed relational database structures and asset-tracking workflows; built internal Python/JavaScript automation tooling; authored company-wide SOPs.</li>
 </ul>
+</div>
 </li>
 
-<li class="timeline-item" data-reveal="item">
-<div class="timeline-meta"><span class="timeline-date">01/2025 &ndash; 04/2025</span><span class="timeline-place">Atlanta, GA</span></div>
-<h3>IT Specialist — Stratix Corporation</h3>
+<li class="log-entry">
+<div class="log-time"><span>Jan 2025 – Apr 2025</span><span class="log-place">Atlanta, GA</span></div>
+<div class="log-body">
+<h3>IT Specialist</h3>
+<p class="log-org">Stratix Corporation</p>
 <ul>
 <li>Tracked and maintained IT assets across ~30 devices using ServiceNow ITAM, keeping inventory and status records accurate.</li>
-<li>Handled service requests, endpoint setup, and user account coordination with documented resolutions.</li>
+<li>Handled service requests, endpoint setup and user account coordination with documented resolutions.</li>
 <li>Authored resolution documentation in ServiceNow and Salesforce; delivered onboarding training via ServiceNow University.</li>
 </ul>
+</div>
 </li>
 
-<li class="timeline-item" data-reveal="item">
-<div class="timeline-meta"><span class="timeline-date">06/2023 &ndash; 08/2024</span><span class="timeline-place">Toronto, ON</span></div>
-<h3>Senior Technical Support Specialist — ecobee Inc.</h3>
+<li class="log-entry">
+<div class="log-time"><span>Jun 2023 – Aug 2024</span><span class="log-place">Toronto, ON</span></div>
+<div class="log-body">
+<h3>Senior Technical Support Specialist</h3>
+<p class="log-org">ecobee Inc.</p>
 <ul>
-<li>Resolved complex technical support cases via AWS Connect, achieving a 95% customer satisfaction (CSAT) score within 6 months.</li>
+<li>Resolved complex technical support cases via AWS Connect, reaching a 95% customer satisfaction (CSAT) score within six months.</li>
 <li>Logged and tracked cases in Salesforce CRM under strict data accuracy and confidentiality standards.</li>
 <li>Created Moodle training content and led onboarding sessions to shorten new-hire ramp time.</li>
 </ul>
+</div>
 </li>
 
-<li class="timeline-item" data-reveal="item">
-<div class="timeline-meta"><span class="timeline-date">09/2021 &ndash; 12/2021 · 10/2022 &ndash; 06/2023</span><span class="timeline-place">Edmonton, AB</span></div>
-<h3>Lead Product Manager &amp; IT Business Analyst — Give For Good Canada</h3>
+<li class="log-entry">
+<div class="log-time"><span>Sep 2021 – Dec 2021</span><span>Oct 2022 – Jun 2023</span><span class="log-place">Edmonton, AB</span></div>
+<div class="log-body">
+<h3>Lead Product Manager &amp; IT Business Analyst</h3>
+<p class="log-org">Give For Good Canada</p>
 <ul>
-<li>Led coordination and development of a web application on Laravel, JavaScript, and SQL Server / Azure SQL on Azure.</li>
+<li>Led coordination and development of a web application on Laravel, JavaScript and SQL Server / Azure SQL on Azure.</li>
 <li>Managed Git/GitHub branching and release workflows; maintained documentation and backlogs in Notion and Microsoft 365.</li>
 </ul>
+</div>
 </li>
 
-</ol></div>
+</ol>
 </section>
 
 <section id="work">
-<h2 class="section-title" data-reveal="title"><span class="section-prompt" aria-hidden="true">$</span> Projects</h2>
-<p class="section-intro" data-reveal="rise">Personal builds — the building side of a SysAdmin-with-automation profile. WinSet, first, is the one closest to day-to-day endpoint administration.</p>
+<div class="section-head">
+<h2>Projects</h2>
+<p class="section-meta">8 builds</p>
+</div>
+<p class="section-intro">Personal builds. WinSet is the one closest to day-to-day endpoint administration; the rest are games and small web apps, previewed from the running versions.</p>
 <div id="projectList" class="projects"></div>
 </section>
 
 <section id="contact">
-<h2 class="section-title" data-reveal="title"><span class="section-prompt" aria-hidden="true">$</span> Contact</h2>
-<p class="contact-lede" data-reveal="rise">Looking for Systems Administrator opportunities in Alberta &amp; BC. The fastest way to reach me is email — or use the form.</p>
-<ul class="contact-methods" data-reveal="rise">
-<li><a href="mailto:esguerraenric13@gmail.com"><span class="contact-label">Email</span><span class="contact-value">esguerraenric13@gmail.com</span></a></li>
-<li><a href="https://www.google.com/maps/place/Edmonton,+AB" target="_blank" rel="noopener noreferrer"><span class="contact-label">Location</span><span class="contact-value">Edmonton, Canada</span></a></li>
-<li><a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf"><span class="contact-label">R&eacute;sum&eacute;</span><span class="contact-value">Download PDF</span></a></li>
+<div class="section-head">
+<h2>Contact</h2>
+<p class="section-meta">Alberta &amp; BC</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<p class="contact-lede">Looking for systems administrator roles in Alberta and BC. Send a note with the role, team and timeline.</p>
+<ul class="contact-list">
+<li><span class="contact-label">Email</span><a href="mailto:esguerraenric13@gmail.com">esguerraenric13@gmail.com</a></li>
+<li><span class="contact-label">Location</span><span>Edmonton, AB</span></li>
+<li><span class="contact-label">Résumé</span><a href="assets/resume.pdf" download="Enric-Esguerra-Resume.pdf">PDF, one page</a></li>
 </ul>
+</div>
 
-<form class="contact-form" data-reveal="rise" id="contactForm" action="https://formspree.io/f/xaqpzyql" method="POST">
+<form class="contact-form" id="contactForm" action="https://formspree.io/f/xaqpzyql" method="POST">
+<div class="field">
 <label for="name">Name</label>
-<input type="text" id="name" name="name" required placeholder="Name">
+<input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError"/>
+<p class="field-error" id="nameError" role="alert" hidden></p>
+</div>
+<div class="field">
 <label for="email">Email</label>
-<input type="email" id="email" name="email" required placeholder="Email">
+<input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailError"/>
+<p class="field-error" id="emailError" role="alert" hidden></p>
+</div>
+<div class="field">
 <label for="message">Message</label>
-<textarea id="message" name="message" required placeholder="Hi Enric, we're hiring..."></textarea>
-<button type="submit">Send</button>
+<textarea id="message" name="message" rows="5" required aria-describedby="messageError"></textarea>
+<p class="field-error" id="messageError" role="alert" hidden></p>
+</div>
+<p class="form-error" id="formError" role="alert" hidden>Couldn't send. Email <a href="mailto:esguerraenric13@gmail.com">esguerraenric13@gmail.com</a> instead.</p>
+<button type="submit" class="btn btn-primary">Send message</button>
 </form>
+</div>
 </section>
+
 </main>
 
 <footer>
-<div class="social" data-reveal="rise">
-<a href="https://github.com/enricjake" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-<path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-</svg>
-</a>
-
-<a href="https://linkedin.com/in/enricesguerra" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667h-3.554v-11.47h3.42v1.583h.05c.47-1.065 1.66-2.225 3.38-2.225 3.627 0 4.275 2.392 4.275 5.535v6.272zm-11.848-9.224h-.045c-1.254 0-2.067-.938-2.067-2.197 0-1.23.832-2.187 2.1-2.187 1.28 0 2.07.957 2.07 2.197 0 1.259-.78 2.197-2.08 2.197zm-2.58 10.773h3.553v-11.47h3.553v11.47z"/>
-</svg>
-</a>
-
-<a href="https://x.com/enricjake" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-<path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.292-5.515 5.515 0 .437.046.863.128 1.279C4.199 10.021 2.084 6.51 2.084 6.51c-.683 1.204-.364 2.596.364 3.592-.638-.021-1.242-.196-1.767-.488v.049c0 1.819 1.292 3.337 3.006 3.683-.313.085-.645.135-.985.135-.241 0-.476-.023-.704-.069.476 1.489 1.859 2.573 3.498 2.603-1.283 1.006-2.901 1.603-4.638 1.603-.302 0-.6-.017-.894-.053 1.657 1.063 3.626 1.682 5.74 1.682 6.889 0 10.66-5.707 10.66-10.66 0-.163-.004-.326-.012-.487.732-.528 1.367-1.18 1.87-1.921-.673.298-1.396.5-2.143.591.77-.461 1.36-1.193 1.637-2.068-.72.427-1.519.737-2.365.904z"/>
-</svg>
-</a>
+<div class="footer-inner">
+<p>© <span id="year"></span> Enric Esguerra · Edmonton, AB</p>
+<div class="footer-end">
+<ul class="footer-links">
+<li><a href="https://github.com/enricjake" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</a></li>
+<li><a href="https://linkedin.com/in/enricesguerra" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667h-3.554V9.451h3.414v1.587h.05c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.266 2.37 4.266 5.456v5.808zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9.451h3.564v11.001z"/></svg>LinkedIn</a></li>
+<li><a href="https://x.com/enricjake" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a></li>
+</ul>
+<button class="footer-top" id="backTop" type="button">Back to top<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 </div>
-<p data-reveal="rise">&copy; <span id="year"></span> Enric Esguerra &middot; Edmonton, AB</p>
+</div>
 </footer>
 
-<button id="backTop" aria-label="Back to top">&uarr;</button>
-
-<div id="thankYouModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle">
-<div class="modal-content">
-<div class="modal-icon">
-<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-<polyline points="22 4 12 14.01 9 11.01"></polyline>
-</svg>
-</div>
+<div class="modal" id="thankYouModal" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" hidden>
+<div class="modal-panel">
+<div class="modal-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
 <h3 id="thankYouTitle">Message sent</h3>
-<p>Thanks for reaching out — your message has been received.</p>
-<button id="closeModal" class="modal-close-btn">Got it!</button>
+<p>Thanks — I'll reply by email.</p>
+<button type="button" class="btn btn-secondary" id="closeModal">Close</button>
 </div>
 </div>
 
-<script src="script.js?v=anim6"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

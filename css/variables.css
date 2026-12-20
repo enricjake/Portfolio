@@ -1,19 +1,35 @@
 :root {
-  --bg: #0a111e;
-  --bg-soft: #0e1828;
-  --surface: #121e33;
-  --surface-2: #16263f;
-  --border: rgba(94, 234, 212, 0.16);
-  --border-strong: rgba(242, 181, 68, 0.45);
-  --text: #e6eef7;
-  --muted: #93a7bc;
-  --accent: #f2b544;
-  --accent-ink: #241a05;
-  --teal: #5eead4;
-  --danger: #ff6b6b;
+  /* Ink ramp — server-room black, slightly cool */
+  --bg: #0b0d11;
+  --surface: #111419;
+  --raised: #171b21;
+  --raised-hover: #1c2129;
+  --hairline: rgba(233, 236, 241, 0.08);
+  --hairline-strong: rgba(233, 236, 241, 0.16);
+  --text: #e7eaef;
+  --secondary: #a3aab6;
+  --muted: #7b8390;
+
+  /* One accent: the amber status LED */
+  --accent: #e9b04a;
+  --accent-hover: #f0bd63;
+  --accent-ink: #1a1204;
+  --danger: #e5484d;
+
+  /* Radii */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --max: 1120px;
+  --dur: 0.16s;
+
+  /* Layout */
+  --max: 1080px;
+  --gutter: 32px;
+
+  /* Type */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
