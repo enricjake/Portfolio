@@ -1,7 +1,7 @@
 [
   {
     "title": "WinSet – Windows Toolkit",
-    "description": "Windows configuration toolkit in Rust — export and import settings, one-click presets for gaming, privacy and performance, and Winget app backup and restore.",
+    "description": "Windows configuration toolkit in Rust. Export and import settings, one-click presets for gaming, privacy and performance, and Winget app backup and restore.",
     "link": "https://github.com/enricjake/WinSet",
     "technologies": ["Rust", "eframe", "Win32"],
     "category": "desktop",
@@ -47,8 +47,8 @@
     "alt": "SkyCast weather screen showing Edmonton at -6 °C with humidity and wind"
   },
   {
-    "title": "1942 — Arcade Shooter",
-    "description": "Browser tribute to Capcom's 1942 with barrel roll, combos and procedural audio.",
+    "title": "1942: Arcade Shooter",
+    "description": "Browser tribute to Capcom's 1942 with barrel rolls, combos and procedural audio.",
     "link": "https://enricjake.github.io/1942/",
     "technologies": ["Canvas", "JavaScript", "Web Audio"],
     "category": "web",
@@ -57,7 +57,7 @@
     "alt": "1942 arcade shooter gameplay with score and planes over water"
   },
   {
-    "title": "CONTRA — Jungle Run & Gun",
+    "title": "CONTRA: Jungle Run & Gun",
     "description": "Browser tribute to Konami's Contra: eight-way aiming, five weapons, multi-level platforms and three stages.",
     "link": "https://enricjake.github.io/Contra/",
     "technologies": ["Canvas", "JavaScript", "CSS"],
@@ -67,7 +67,7 @@
     "alt": "Contra jungle stage gameplay with platforms, trees and an enemy soldier"
   },
   {
-    "title": "Track & Field — 100m Dash",
+    "title": "Track & Field: 100m Dash",
     "description": "NES-style 100m dash with alternating-button running physics and procedural audio.",
     "link": "https://enricjake.github.io/Track-Field/",
     "technologies": ["Canvas", "JavaScript", "Web Audio"],

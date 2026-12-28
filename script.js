@@ -1,5 +1,5 @@
 (() => {
-  const MOBILE_BREAKPOINT = 768;
+  const MOBILE_BREAKPOINT = 780;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -21,8 +21,6 @@
   const clockFormat = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Edmonton",
     weekday: "short",
-    month: "short",
-    day: "numeric",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
@@ -35,7 +33,7 @@
       const get = (type) => parts.find((p) => p.type === type)?.value ?? "";
       const ap = get("dayPeriod").toLowerCase().replace(/\./g, "");
       const period = ap.length >= 2 ? `${ap[0]}.${ap[1]}.` : "";
-      clockEl.textContent = `${get("weekday")}, ${get("month")} ${get("day")} · ${get("hour")}:${get("minute")} ${period}`;
+      clockEl.textContent = `${get("weekday")} ${get("hour")}:${get("minute")} ${period}`;
     } catch {
       clockEl.textContent = "MST";
     }
@@ -50,10 +48,7 @@
 
     const heading = document.createElement("p");
     heading.className = "plate-name";
-    const led = document.createElement("span");
-    led.className = "led";
-    led.setAttribute("aria-hidden", "true");
-    heading.append(led, name);
+    heading.textContent = name;
 
     const description = document.createElement("p");
     description.className = "plate-desc";
@@ -78,9 +73,69 @@
     return plate;
   }
 
-  function renderProject(project) {
+  function renderFeature(project) {
     const card = document.createElement("a");
-    card.className = "project-card" + (project.featured ? " featured" : "");
+    card.className = "project-card project-feature";
+    card.href = project.link;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    const copy = document.createElement("div");
+    copy.className = "feature-copy";
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const desc = document.createElement("p");
+    desc.className = "project-desc";
+    desc.textContent = project.description;
+
+    const stack = document.createElement("p");
+    stack.className = "project-stack";
+    stack.textContent = project.technologies.join(" · ");
+
+    const link = document.createElement("span");
+    link.className = "feature-link";
+    link.textContent = `View ${project.title.split(" – ")[0]} on GitHub`;
+
+    copy.append(title, desc, stack, link);
+
+    const spec = document.createElement("div");
+    spec.className = "feature-spec";
+
+    const plate = project.plate || { name: project.title, desc: project.description };
+    const name = document.createElement("p");
+    name.className = "spec-name";
+    name.textContent = plate.name;
+
+    const plateDesc = document.createElement("p");
+    plateDesc.className = "spec-desc";
+    plateDesc.textContent = plate.desc;
+
+    spec.append(name, plateDesc);
+
+    if (plate.facts?.length) {
+      const facts = document.createElement("dl");
+      facts.className = "spec-facts";
+      plate.facts.forEach(({ label, value }) => {
+        const row = document.createElement("div");
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        row.append(dt, dd);
+        facts.append(row);
+      });
+      spec.append(facts);
+    }
+
+    card.append(copy, spec);
+    return card;
+  }
+
+  function renderProject(project, spanClass) {
+    const card = document.createElement("a");
+    card.className = `project-card ${spanClass}`;
     card.href = project.link;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
@@ -131,12 +186,22 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const projects = await res.json();
       const fragment = document.createDocumentFragment();
-      projects.forEach((project) => fragment.append(renderProject(project)));
+      const spans = ["span-7", "span-5", "span-4", "span-4", "span-4", "span-7", "span-5"];
+      let index = 0;
+
+      projects.forEach((project) => {
+        if (project.featured) {
+          fragment.append(renderFeature(project));
+        } else {
+          fragment.append(renderProject(project, spans[index % spans.length]));
+          index += 1;
+        }
+      });
       projectList.replaceChildren(fragment);
     } catch (err) {
       console.error("Project load failed:", err);
       const note = document.createElement("p");
-      note.className = "section-intro";
+      note.className = "section-note";
       note.textContent = "Projects couldn't load. See github.com/enricjake.";
       projectList.replaceChildren(note);
     }
@@ -171,7 +236,7 @@
     if (window.innerWidth > MOBILE_BREAKPOINT) setMenu(false);
   });
 
-  /* ---------- scroll state: header hairline, active link ---------- */
+  /* ---------- scroll state: header rule, active link ---------- */
   let ticking = false;
   function onScroll() {
     if (ticking) return;

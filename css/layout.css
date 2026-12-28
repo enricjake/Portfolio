@@ -5,13 +5,13 @@
   left: 0;
   right: 0;
   z-index: 100;
-  background: var(--bg);
+  background: var(--paper);
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur) var(--ease);
 }
 
 .site-header.scrolled {
-  border-bottom-color: var(--hairline);
+  border-bottom-color: var(--rule);
 }
 
 nav {
@@ -21,48 +21,47 @@ nav {
   justify-content: space-between;
   gap: 24px;
   max-width: var(--max);
-  height: 64px;
+  height: 68px;
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
   text-decoration: none;
 }
 
 #mainNav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 #mainNav a {
   position: relative;
   display: inline-block;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 14px;
-  color: var(--secondary);
+  padding: 8px 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
 
 #mainNav a:hover,
 #mainNav a.active {
-  color: var(--text);
+  color: var(--ink);
 }
 
 #mainNav a::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 10px;
+  right: 10px;
   bottom: 2px;
   height: 2px;
   background: var(--accent);
@@ -80,76 +79,77 @@ nav {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-sm);
-  background: var(--raised);
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
 }
 
 .nav-toggle span {
   display: block;
-  width: 16px;
+  width: 18px;
   height: 1.5px;
-  background: var(--text);
+  background: var(--ink);
   transition: transform var(--dur) var(--ease);
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(2.75px) rotate(45deg);
+  transform: translateY(3.25px) rotate(45deg);
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(2) {
-  transform: translateY(-2.75px) rotate(-45deg);
+  transform: translateY(-3.25px) rotate(-45deg);
 }
 
 /* ---------- sections ---------- */
 main {
   display: block;
-  padding-top: 64px;
+  padding-top: 68px;
 }
 
 section {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 96px var(--gutter) 0;
-  scroll-margin-top: 64px;
+  padding: 88px var(--gutter) 0;
+  scroll-margin-top: 68px;
 }
 
 .section-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 16px;
-  border-top: 1px solid var(--hairline);
+  gap: 12px 40px;
+  border-top: 1px solid var(--rule-strong);
   padding-top: 20px;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
 }
 
 .section-head h2 {
-  font-size: 28px;
-  letter-spacing: -0.01em;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
-.section-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.section-note {
+  max-width: 44ch;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--muted);
   text-align: right;
 }
 
-.section-intro {
-  max-width: 640px;
-  margin-bottom: 32px;
-  color: var(--secondary);
+.section-note a {
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
 
 /* ---------- footer ---------- */
 footer {
   margin-top: 96px;
-  border-top: 1px solid var(--hairline);
+  border-top: 2px solid var(--ink);
 }
 
 .footer-inner {
@@ -160,48 +160,48 @@ footer {
   gap: 12px 24px;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 24px var(--gutter);
-  font-size: 13px;
+  padding: 26px var(--gutter);
+  font-size: 14px;
   color: var(--muted);
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 22px;
 }
 
 .footer-links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--muted);
+  color: var(--ink-soft);
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
 
 .footer-links a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .footer-end {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
+  gap: 12px 26px;
 }
 
 .footer-top {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
+  font-size: 14px;
+  color: var(--ink-soft);
   transition: color var(--dur) var(--ease);
 }
 
 .footer-top:hover {
-  color: var(--text);
+  color: var(--accent);
 }
