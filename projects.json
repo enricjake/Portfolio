@@ -1,6 +1,6 @@
 [
   {
-    "title": "WinSet – Windows Toolkit",
+    "title": "WinSet: Windows Toolkit",
     "description": "Windows configuration toolkit in Rust. Export and import settings, one-click presets for gaming, privacy and performance, and Winget app backup and restore.",
     "link": "https://github.com/enricjake/WinSet",
     "technologies": ["Rust", "eframe", "Win32"],

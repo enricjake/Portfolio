@@ -96,7 +96,8 @@
 
     const link = document.createElement("span");
     link.className = "feature-link";
-    link.textContent = `View ${project.title.split(" – ")[0]} on GitHub`;
+    const shortTitle = project.title.split(/\s*[:–]\s*/)[0];
+    link.textContent = `View ${shortTitle} on GitHub`;
 
     copy.append(title, desc, stack, link);
 
