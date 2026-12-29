@@ -45,7 +45,7 @@ Push to the `main` branch of `enricjake/Portfolio`. GitHub Pages serves from the
 
 ## Customization
 
-- **Projects:** Edit `projects.json`, no code changes needed. Each entry needs `title`, `description`, `link`, `technologies`, and `category`. Add either `shot` + `alt` (a preview image in `assets/projects/`) or a `plate` object (`name`, `desc`, `facts`) for a code-built spec panel when no screenshot exists. Set `"featured": true` for the wide dark feature card. The script assigns a repeating 7/5/4/4/4/7/5 column rhythm to the remaining cards, and image load failures fall back to a spec plate.
+- **Projects:** Edit `projects.json`, no code changes needed. Each entry needs `title`, `description`, `link`, `technologies`, and `category`. Add either `shot` + `alt` (a preview image in `assets/projects/`) or a `plate` object (`name`, `desc`, `facts`) for a code-built spec panel when no screenshot exists. Set `"featured": true` for the wide dark feature card. The script gives the first two remaining cards a 7/5 split and the rest 4-column spans, and image load failures fall back to a spec plate.
 - **Colors and type:** Edit `css/variables.css`. The page uses Archivo for display type, Instrument Sans for body text, and IBM Plex Mono for dates and stacks.
 - **Content:** Edit sections in `index.html`; section styles live in `css/components.css`.
 - **Contact form:** Uses Formspree (`action` on `#contactForm` in `index.html`). Validation runs in `script.js`; without JS the form still submits natively.

@@ -187,7 +187,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const projects = await res.json();
       const fragment = document.createDocumentFragment();
-      const spans = ["span-7", "span-5", "span-4", "span-4", "span-4", "span-7", "span-5"];
+      const spans = ["span-7", "span-5", "span-4", "span-4", "span-4", "span-4", "span-4", "span-4"];
       let index = 0;
 
       projects.forEach((project) => {

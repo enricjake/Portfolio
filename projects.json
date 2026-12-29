@@ -17,6 +17,16 @@
     }
   },
   {
+    "title": "NBA Trivia",
+    "description": "Ten-question NBA quiz with streak scoring, answer review and offline fallback.",
+    "link": "https://enricjake.github.io/NBA-Trivia/",
+    "technologies": ["JavaScript", "HTML", "CSS"],
+    "category": "web",
+    "featured": false,
+    "shot": "assets/projects/nba-trivia.webp",
+    "alt": "NBA Trivia question screen showing the scoreboard, a question and answer choices"
+  },
+  {
     "title": "Bongolicious Cat",
     "description": "Cat clicker with upgrades and a prestige system.",
     "link": "https://enricjake.github.io/BongoliciousCat/",
