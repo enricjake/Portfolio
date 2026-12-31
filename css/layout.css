@@ -5,6 +5,7 @@
   left: 0;
   right: 0;
   z-index: 100;
+  padding-top: env(safe-area-inset-top);
   background: var(--paper);
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur) var(--ease);
@@ -106,7 +107,7 @@ nav {
 /* ---------- sections ---------- */
 main {
   display: block;
-  padding-top: 68px;
+  padding-top: calc(68px + env(safe-area-inset-top));
 }
 
 section {

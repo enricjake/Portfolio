@@ -42,6 +42,46 @@
   window.setInterval(updateClock, 30000);
 
   /* ---------- projects ---------- */
+  // projects.json is data, not code: only https links render, bad entries are skipped.
+  function httpsUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function normalizeProject(project) {
+    if (!project || typeof project !== "object") return null;
+    const link = httpsUrl(project.link);
+    const title = typeof project.title === "string" ? project.title.trim() : "";
+    const description = typeof project.description === "string" ? project.description.trim() : "";
+    if (!link || !title || !description) return null;
+    const shot =
+      typeof project.shot === "string" && /^assets\/[^:\s]+$/.test(project.shot) ? project.shot : null;
+    return {
+      ...project,
+      title,
+      description,
+      link,
+      shot,
+      technologies: Array.isArray(project.technologies)
+        ? project.technologies.filter((t) => typeof t === "string" && t.trim())
+        : [],
+    };
+  }
+
+  async function fetchWithTimeout(url, opts = {}, ms = 10000) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), ms);
+    try {
+      return await fetch(url, { ...opts, signal: controller.signal });
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
   function plateFor({ name, desc, facts = [] }) {
     const plate = document.createElement("div");
     plate.className = "project-plate";
@@ -146,15 +186,15 @@
 
     if (project.shot) {
       const img = document.createElement("img");
+      img.addEventListener("error", () => {
+        media.replaceChildren(plateFor({ name: project.title, desc: project.description }));
+      });
       img.src = project.shot;
       img.alt = project.alt || project.title;
       img.width = 1200;
       img.height = 750;
       img.loading = "lazy";
       img.decoding = "async";
-      img.addEventListener("error", () => {
-        media.replaceChildren(plateFor({ name: project.title, desc: project.description }));
-      });
       media.append(img);
     } else {
       const plate = project.plate || { name: project.title, desc: project.description };
@@ -183,19 +223,27 @@
   async function loadProjects() {
     if (!projectList) return;
     try {
-      const res = await fetch("projects.json");
+      const res = await fetchWithTimeout("projects.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const projects = await res.json();
+      const raw = await res.json();
+      if (!Array.isArray(raw)) throw new Error("projects.json is not a list");
+      const projects = raw.map(normalizeProject).filter(Boolean);
+      if (!projects.length) throw new Error("No valid projects");
+
       const fragment = document.createDocumentFragment();
       const spans = ["span-7", "span-5", "span-4", "span-4", "span-4", "span-4", "span-4", "span-4"];
       let index = 0;
 
       projects.forEach((project) => {
-        if (project.featured) {
-          fragment.append(renderFeature(project));
-        } else {
-          fragment.append(renderProject(project, spans[index % spans.length]));
-          index += 1;
+        try {
+          if (project.featured) {
+            fragment.append(renderFeature(project));
+          } else {
+            fragment.append(renderProject(project, spans[index % spans.length]));
+            index += 1;
+          }
+        } catch (err) {
+          console.error("Project render skipped:", project.title, err);
         }
       });
       projectList.replaceChildren(fragment);
@@ -333,14 +381,18 @@
     const button = $('button[type="submit"]', form);
     const label = button.textContent;
     button.disabled = true;
-    button.textContent = "Sending";
+    button.textContent = "Sending…";
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
+      const res = await fetchWithTimeout(
+        FORM_ENDPOINT,
+        {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        },
+        15000,
+      );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       form.reset();
       openModal(button);

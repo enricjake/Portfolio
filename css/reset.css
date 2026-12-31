@@ -21,7 +21,9 @@ body {
   background: var(--paper);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
+  touch-action: manipulation;
 }
 
 h1,
@@ -31,6 +33,7 @@ h3 {
   font-weight: 700;
   line-height: 1.1;
   font-synthesis: none;
+  text-wrap: balance;
 }
 
 img,

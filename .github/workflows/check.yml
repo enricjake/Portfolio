@@ -1,0 +1,19 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate data layer (projects.json, assets, form)
+        run: python3 scripts/check.py
+      - name: Syntax-check script.js
+        run: node --check script.js

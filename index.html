@@ -7,6 +7,8 @@
 <meta name="description" content="Systems Administrator in Edmonton, Alberta. Fifteen years of hands-on IT Support and Operations, recent roles at ecobee, Stratix and Vanmok, and a documented Homelab. Open to roles across Alberta and BC."/>
 <meta name="theme-color" content="#f4f1e9"/>
 <meta name="color-scheme" content="light"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; form-action https://formspree.io; connect-src 'self' https://formspree.io; base-uri 'self'; object-src 'none'"/>
 <meta property="og:title" content="Enric Esguerra | Systems Administrator"/>
 <meta property="og:description" content="Systems Administrator in Edmonton, Alberta. Endpoints, ITAM, Ticketing Workflows and Automation. Open to roles across Alberta and BC."/>
 <meta property="og:type" content="website"/>
@@ -21,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css?v=3"/>
+<link rel="stylesheet" href="style.css?v=4"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +31,7 @@
 <header class="site-header" id="siteHeader">
 <nav aria-label="Primary">
 <a href="#home" class="logo">Enric Esguerra</a>
-<button class="nav-toggle" id="mobileMenuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+<button class="nav-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
 <ul id="mainNav">
 <li><a href="#about">About</a></li>
 <li><a href="#experience">Experience</a></li>
@@ -56,7 +58,7 @@
 </div>
 
 <figure class="hero-figure">
-<img src="assets/enric.jpg" alt="Enric Esguerra" width="263" height="263"/>
+<img src="assets/enric.jpg" alt="Enric Esguerra" width="263" height="263" fetchpriority="high"/>
 <figcaption class="fact-line">Edmonton, AB · <span id="edmontonTime">MST</span></figcaption>
 </figure>
 </div>
@@ -260,19 +262,20 @@
 <form class="contact-form" id="contactForm" action="https://formspree.io/f/xaqpzyql" method="POST">
 <div class="field">
 <label for="name">Name</label>
-<input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError"/>
+<input type="text" id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="nameError"/>
 <p class="field-error" id="nameError" role="alert" hidden></p>
 </div>
 <div class="field">
 <label for="email">Email</label>
-<input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailError"/>
+<input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" required aria-describedby="emailError"/>
 <p class="field-error" id="emailError" role="alert" hidden></p>
 </div>
 <div class="field">
 <label for="message">Message</label>
-<textarea id="message" name="message" rows="5" required aria-describedby="messageError"></textarea>
+<textarea id="message" name="message" rows="5" maxlength="5000" required aria-describedby="messageError"></textarea>
 <p class="field-error" id="messageError" role="alert" hidden></p>
 </div>
+<p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"/></label></p>
 <p class="form-error" id="formError" role="alert" hidden>Couldn't send. Email <a href="mailto:esguerraenric13@gmail.com">esguerraenric13@gmail.com</a> instead.</p>
 <button type="submit" class="btn btn-primary">Send Message</button>
 </form>
@@ -304,6 +307,6 @@
 </div>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

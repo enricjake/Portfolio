@@ -11,6 +11,7 @@ Personal portfolio of Enric Esguerra, Systems Administrator (Edmonton, AB; open 
 ├── style.css           # Entry point (imports CSS modules)
 ├── script.js           # Nav, scrollspy, Edmonton clock, project rendering, contact form, modal
 ├── projects.json       # Project data (title, description, link, stack, preview)
+├── scripts/check.py    # Stdlib data-layer validation (run locally or via CI)
 ├── css/
 │   ├── variables.css   # Design tokens (paper, ink, accent, type, spacing)
 │   ├── reset.css       # Base styles, focus states, skip link
@@ -41,7 +42,7 @@ Then open the port shown (for example `http://localhost:8000`).
 
 ## Deployment
 
-Push to the `main` branch of `enricjake/Portfolio`. GitHub Pages serves from the repository root automatically. Bump the `?v=` query string on `style.css` and `script.js` in `index.html` when deploying CSS or JS changes so browsers pick up the new files.
+Push to the `main` branch of `enricjake/Portfolio`. GitHub Pages serves from the repository root automatically. Bump the `?v=` query string on `style.css` and `script.js` in `index.html` when deploying CSS or JS changes so browsers pick up the new files. The `check` workflow (`.github/workflows/check.yml`) runs `scripts/check.py` and `node --check script.js` on every push and pull request; run `python3 scripts/check.py` locally before pushing data changes. The page ships a meta Content-Security-Policy and referrer policy because GitHub Pages can't set response headers.
 
 ## Customization
 
