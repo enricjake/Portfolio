@@ -58,6 +58,10 @@ nav {
   color: var(--ink);
 }
 
+#mainNav a:hover::after {
+  transform: scaleX(0.375);
+}
+
 #mainNav a::after {
   content: "";
   position: absolute;
@@ -118,6 +122,7 @@ section {
 }
 
 .section-head {
+  position: relative;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -125,6 +130,24 @@ section {
   border-top: 1px solid var(--rule-strong);
   padding-top: 20px;
   margin-bottom: 40px;
+}
+
+/* Accent segment draws in when the heading is revealed on scroll. */
+.section-head::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 72px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s var(--ease) 0.15s;
+}
+
+.section-head.revealed::after {
+  transform: scaleX(1);
 }
 
 .section-head h2 {

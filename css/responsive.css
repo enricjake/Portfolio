@@ -245,6 +245,14 @@
   .footer-top {
     display: none !important;
   }
+  .reveal-ready .reveal-target,
+  .section-head::after {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .section-head::after {
+    transform: scaleX(1) !important;
+  }
   main {
     padding-top: 0;
   }

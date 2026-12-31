@@ -1,4 +1,4 @@
-/* Motion stays on control states and the modal. Content is visible at rest. */
+/* Motion: one hero entrance on load, one-shot reveals on scroll, control states, modal. */
 @keyframes modal-in {
   from {
     opacity: 0;
@@ -8,6 +8,82 @@
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero entrance (CSS-only, runs once, visible without JS after it settles). */
+.hero h1 {
+  animation: rise-in 0.8s var(--ease) both;
+}
+.hero-role {
+  animation: rise-in 0.8s var(--ease) 0.08s both;
+}
+.hero-lede {
+  animation: rise-in 0.8s var(--ease) 0.16s both;
+}
+.hero-actions {
+  animation: rise-in 0.8s var(--ease) 0.24s both;
+}
+.hero-figure {
+  animation: portrait-in 0.9s var(--ease) 0.2s both;
+}
+
+/* Scroll reveals: `.reveal-ready` is added by script.js only when they can run,
+   so content is never hidden without JS or under reduced motion. Animation
+   (not transition) so hover transforms on the same elements stay snappy. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-ready .reveal-target {
+  opacity: 0;
+}
+.reveal-ready .reveal-target.revealed {
+  opacity: 1;
+  animation: reveal-in 0.65s var(--ease) backwards;
+  animation-delay: var(--reveal-delay, 0s);
+}
+.reveal-ready .log-entry:nth-child(2),
+.reveal-ready .lab-list li:nth-child(2) {
+  --reveal-delay: 0.07s;
+}
+.reveal-ready .log-entry:nth-child(3),
+.reveal-ready .lab-list li:nth-child(3),
+.reveal-ready .credentials-list li:nth-child(2) {
+  --reveal-delay: 0.14s;
+}
+.reveal-ready .log-entry:nth-child(4),
+.reveal-ready .lab-list li:nth-child(4),
+.reveal-ready .credentials-list li:nth-child(3) {
+  --reveal-delay: 0.21s;
 }
 
 @media (prefers-reduced-motion: reduce) {

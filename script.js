@@ -13,6 +13,38 @@
   const projectList = $("#projectList");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* ---------- scroll reveals (one-shot; skipped entirely when reduced motion) ---------- */
+  let revealObserver = null;
+  function observeReveals(root = document) {
+    if (!revealObserver) return;
+    $$(".reveal-target:not(.revealed)", root).forEach((el) => revealObserver.observe(el));
+  }
+
+  if (!reduceMotion.matches && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("reveal-ready");
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("revealed");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    [
+      ".section-head",
+      ".log-entry",
+      ".skill-group",
+      ".homelab-intro",
+      ".lab-list li",
+      ".credentials-list li",
+      ".contact-info",
+      ".contact-form",
+    ].forEach((sel) => $$(sel).forEach((el) => el.classList.add("reveal-target")));
+    observeReveals();
+  }
+
   /* ---------- year and Edmonton clock ---------- */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -115,7 +147,7 @@
 
   function renderFeature(project) {
     const card = document.createElement("a");
-    card.className = "project-card project-feature";
+    card.className = "project-card project-feature reveal-target";
     card.href = project.link;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
@@ -176,7 +208,7 @@
 
   function renderProject(project, spanClass) {
     const card = document.createElement("a");
-    card.className = `project-card ${spanClass}`;
+    card.className = `project-card ${spanClass} reveal-target`;
     card.href = project.link;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
@@ -247,6 +279,7 @@
         }
       });
       projectList.replaceChildren(fragment);
+      observeReveals(projectList);
     } catch (err) {
       console.error("Project load failed:", err);
       const note = document.createElement("p");

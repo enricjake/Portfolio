@@ -57,7 +57,7 @@ Push to the `main` branch of `enricjake/Portfolio`. GitHub Pages serves from the
 
 - Paper ground (`#f4f1e9`), ink type, and one signal red accent (`#bf3418`). No terminal readout panels, glow effects, pulsing badges, gradients, or card grids.
 - One type-led opening (large name, portrait, one paragraph, two actions), followed by eight sections with different forms: reading column, dated work log, three-column skill index, dark full-bleed homelab band, education row, project gallery, and contact form.
-- Motion stays on control-state transitions and the modal. `prefers-reduced-motion` disables animation and smooth scrolling.
+- Motion: one hero entrance on load, one-shot scroll reveals per section (project cards included, added after `projects.json` renders), an accent segment that draws under each section heading on reveal, plus hover/focus control-state transitions and the modal. `prefers-reduced-motion` disables animation, reveals, and smooth scrolling; without JavaScript content is fully visible.
 - Content stays visible without JavaScript except the project gallery and live Edmonton clock; a `<noscript>` note points to GitHub.
 
 ## Author
