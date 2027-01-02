@@ -54,7 +54,7 @@
     "category": "desktop",
     "featured": false,
     "shot": "assets/projects/weather-electron.webp",
-    "alt": "SkyCast weather screen showing Edmonton at -6 °C with humidity and wind"
+    "alt": "SkyCast weather screen showing Edmonton at -15 °C with an overcast sky and the next 24 hours strip"
   },
   {
     "title": "1942: Arcade Shooter",
